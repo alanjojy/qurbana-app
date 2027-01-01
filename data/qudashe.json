@@ -1,0 +1,126 @@
+{
+  "meta": {
+    "title": "The Three Orders of Qūdāšā (Anaphoras) — Syro-Malabar Holy Qurbana",
+    "edition": "English 2025 Taksa (Prot. No. 0333/2025, effective Sept 8, 2025)",
+    "pages": {
+      "first": "100–119",
+      "second": "165–194",
+      "third": "195–235"
+    },
+    "autoSwitchRule": {
+      "first": "Monday after Palm Sunday until the end of the Season of the Dedication of the Church.",
+      "second": "First Sunday of Annunciation through Palm Sunday (inclusive).",
+      "third": "Five specific days: Feast of Epiphany (Denhā), Friday of St. John the Baptist, Memorial of the Greek Fathers (Malpānē), Wednesday of the Three Days Fast, and Maundy Thursday (Peṣahā)."
+    }
+  },
+  "qudashe": {
+    "first": {
+      "id": "first",
+      "name": "First Qūdāšā — Anaphora of Mar Addai and Mar Mari",
+      "page": 100,
+      "cycles": [
+        {
+          "title": "First G'hāntā Cycle",
+          "page": 99,
+          "rubric": "The Celebrant stands facing the altar in the same direction as the congregation. Bows reverently, kisses the altar, and requests the prayers of the assembly.",
+          "text": "C: Bless, O Lord (Bārek Mār). Pray for me, brothers and sisters, that this Qurbana may be fulfilled through my hands.\n\nA: May God the Lord of all, strengthen you to fulfil His Will. May He accept this Qurbana and be pleased with this sacrifice you offer for yourself, for us, and for the whole world. Amen.\n\n[First Prayer of Inclination — G'hāntā, p. 100]\nC: Lord our God, we thank You for the abundant graces You have showered upon us. For, though we are sinful and weak, through Your infinite mercy You have made us worthy to be ministers of the Divine Mysteries of the Body and Blood of Your Anointed One. We implore You to strengthen us, to celebrate with perfect love and true faith the gift that You have given us.\n\n[Doxology — Qānōnā, p. 100]\nC: We offer You praise, honour, worship and thanksgiving. Now, † always, and forever.\nA: Amen.\n\n[Salutation & Giving of Peace, p. 101]\nC: Peace be with you.\nA: With you and with your spirit.\nD: My brothers and sisters, give peace in the love of Christ (Mšihā)."
+        },
+        {
+          "title": "Dialogue Prayer",
+          "page": 104,
+          "rubric": "The Celebrant sings or recites in a loud voice, lifting up his hands.",
+          "text": "C: The grace of our Lord Jesus Christ (Išō Mšihā), the love of God the Father, and the communion of the Holy Spirit (Rūḥā d'Qudšā) be with us all now, † always, and forever.\nA: Amen.\n\nC: Let your minds be on high.\nA: Towards You, God of Abraham, Isaac, and Jacob, O glorious King!\n\nC: The Qurbana is offered to God, the Lord of all.\nA: It is right and just.\n\nD: Peace be with us."
+        },
+        {
+          "title": "Second G'hāntā Cycle & Sanctus",
+          "page": 106,
+          "rubric": "The Celebrant bows his head for the Second G'hāntā, then kisses the altar and raises his hands for the Doxology.",
+          "text": "C: The Lord of all, the Father, the Son, and the Holy Spirit (Rūḥā d'Qudšā), the adorable Name of Your most glorious Trinity, is worthy of honour from every mouth, thanksgiving from every tongue and worship and exaltation from every creature.\n\nC: Praising You with a loud voice unceasingly, they proclaim in:\n\nA: Choir of Heaven, in unison unceasingly\nAlways sing the hymns of praise in the holy presence\nHoly be the Lord, God forever,\nHoly be the mighty one\nHeaven and earth filled with His glory\nOshana in the highest,\nOshana to the Son of David\nBlessed is He who comes, and comes again\nAs the King of ages is great,\nOshana in the highest."
+        },
+        {
+          "title": "Third G'hāntā Cycle & Institution Narrative",
+          "page": 109,
+          "rubric": "All bow in reverence after the words of consecration. Bell may be rung.",
+          "text": "C: Bless, O Lord (Bārek Mār). Pray for me, brothers and sisters, that this Qurbana may be fulfilled through my hands.\nA: May Christ listen to your prayer and accept this Qurbana. May He glorify your priesthood in the heavenly kingdom. May He be pleased in this sacrifice that you offer for yourself, for us, and for the whole world that awaits His grace and mercy with hope. Amen.\n\nC: O Lord our God, together with these heavenly hosts we give You thanks. We Your humble, weak, and distressed servants, are gathered together in Your name. As Your Beloved Son has commanded us, we offer before You this Mystery, the memorial of our salvation.\n\nC: On the night He was handed over, Jesus took bread (takes the paten) in His pure and holy hands. He lifted up His eyes to Heaven to You, the adorable Father, blessed † broke, and gave it to His disciples, saying: \"This is My Body which is broken for you for the forgiveness of sins. Take this all of you and eat of it.\"\nA: Amen.\n\nC: Likewise, He took the chalice (takes the chalice), gave thanks, blessed † and gave it to them, saying: \"This is My Blood of the new covenant, which is shed for many for the forgiveness of sins. Take this all of you and drink from it.\"\nA: Amen.\n\nC: \"Whenever you gather together in My Name, do this in memory of Me.\"\n\n[Doxology — p. 113]\nC: We give You glory, honour, thanksgiving, and adoration for all the favours and graces You have granted us, † now, always, and forever.\nA: Amen.\n\nD: Pray with your hearts. Peace be with us."
+        },
+        {
+          "title": "Fourth G'hāntā Cycle & Epiclesis",
+          "page": 114,
+          "rubric": "The Celebrant holds his right hand crossed over his left above the Holy Mysteries in the form of a cross during the Epiclesis.",
+          "text": "C: O Lord our God, as You have taught us, we offer the Body and Blood of Your Anointed One on this pure and holy altar.\n\n[Epiclesis — p. 118]\nD: Pray in silence and reverence. Peace be with us.\n\nC: O Lord, may Your Holy Spirit (Rūḥā qandišā) come. And may He dwell in this Qurbana of Your servants and bless and sanctify it for the pardon of our debts, forgiveness of our sins, for great hope in the resurrection of the dead, and new life in the Kingdom of Heaven with all those who have found favour with You.\n\n[Doxology — Qānōnā, p. 119]\nC: We offer praise, honour, thanksgiving, and worship to Your living, holy, and life-giving Name. Now, † always, and forever.\nA: Amen."
+        }
+      ],
+      "nextPage": 120
+    },
+    "second": {
+      "id": "second",
+      "name": "Second Qūdāšā — Anaphora of Mar Theodore",
+      "page": 165,
+      "cycles": [
+        {
+          "title": "First G'hāntā Cycle",
+          "page": 169,
+          "rubric": "Auto-selected from the 1st Sunday of Annunciation through Palm Sunday (inclusive).",
+          "text": "C: Bless, O Lord (Bārek Mār). Pray for me, brothers and sisters, that this Qurbana may be fulfilled through my hands.\n\nA: May God the Lord of all, strengthen you to fulfil His Will. May He accept this Qurbana and be pleased with this sacrifice you offer for yourself, for us, and for the whole world. Amen.\n\n[First Prayer of Inclination — G'hāntā, p. 170]\nC: O Lord, Almighty and eternal God, You are the cause and creator of all things. You are also the glorious king who does great things, incomprehensible, and indescribable things. Your Only Begotten Son, our Lord Jesus Christ (Išō Mšihā), accomplished in our humanity the wonderful and awesome dispensation that You planned.\n\n[Doxology — Qānōnā, p. 171]\nC: We join with all those who have pleased You from the beginning by the grace and mercy of Your Only Begotten Son, and we offer glory, honour, thanksgiving, and adoration to You, to Him, and to the Holy Spirit (Rūḥā d'Qudšā). Now, † always, and forever.\nA: Amen.\n\n[Salutation & Giving of Peace, p. 171]\nC: Peace be with you.\nA: With you and with your spirit.\nD: My brothers and sisters, give peace in the love of Christ."
+        },
+        {
+          "title": "Dialogue Prayer",
+          "page": 174,
+          "rubric": "On Feast Days, includes the extended Cherubim/Seraphim dialogue.",
+          "text": "C: The grace of our Lord Jesus Christ (Išō Mšihā), the love of God the Father, and the communion of the Holy Spirit (Rūḥā d'Qudšā) be with us all now, † always, and forever.\nA: Amen.\n\nC: Let your minds be on high.\nA: Towards You, God of Abraham, Isaac, and Jacob, O glorious King!\n\nC: The Qurbana is offered to God, the Lord of all.\nA: It is right and just.\n\nD: Peace be with us."
+        },
+        {
+          "title": "Second G'hāntā Cycle & Sanctus",
+          "page": 179,
+          "rubric": "Recited with head bowed.",
+          "text": "C: O Lord our God, the Father, the Son, and the Holy Spirit (Rūḥā d'Qudšā), it is right and just to confess Your holy Name and worship Your Majesty in every land, at all places and at all times.\n\nC: Praising You with a loud voice unceasingly, they proclaim in:\n\nA: Choir of Heaven, in unison unceasingly\nAlways sing the hymns of praise in the holy presence\nHoly be the Lord, God forever,\nHoly be the mighty one\nHeaven and earth filled with His glory\nOshana in the highest,\nOshana to the Son of David\nBlessed is He who comes, and comes again\nAs the King of ages is great,\nOshana in the highest."
+        },
+        {
+          "title": "Third G'hāntā Cycle & Institution Narrative",
+          "page": 182,
+          "rubric": "All bow in reverence after the consecration.",
+          "text": "C: O Lord, You are truly Holy and worthy of praise forever. O God, the Father of truth, You are Holy. Your Only Begotten Son and our Lord Jesus Christ (Išō Mšihā) is also Holy. The Spirit, the author of all things, whose nature is divine and is not created, is also Holy.\n\nC: On the night He was handed over, Jesus celebrated this great, holy, and divine Mystery with His holy apostles. Taking the bread in His holy hands (takes the paten) He blessed † broke and gave it to His disciples, saying: \"This is My Body which is broken for the life of the world, and for the remission of sins. Take this all of you and eat of it.\"\nA: Amen.\n\nC: Likewise, taking the chalice (takes the chalice), He gave thanks, blessed † and gave it to them, saying: \"This is My Blood of the new covenant which is shed for many for the forgiveness of sins. Take this all of you and drink from it.\"\nA: Amen.\n\nC: \"Whenever you gather together in My Name, do this in memory of Me.\"\n\n[Doxology — p. 187]\nC: We offer praise, honour, thanksgiving and adoration to the Father, the Son and the Holy Spirit (Rūḥā d'Qudšā), now, † always, and forever.\nA: Amen.\n\nD: Pray with your hearts. Peace be with us."
+        },
+        {
+          "title": "Fourth G'hāntā Cycle & Epiclesis",
+          "page": 188,
+          "rubric": "Continue the common order of the Qurbana on page 120 after the final Amen.",
+          "text": "C: O Lord, we adore, thank, and glorify You. Although we are unworthy because of our sins, through Your abundant mercies, You have drawn us near to You.\n\n[Epiclesis — p. 193]\nD: Pray in silence and reverence. Peace be with us.\n\nC: May the grace of the Holy Spirit (Rūḥā d'Qudšā) descend upon us and this Qurbana. May He dwell in this bread and in this chalice, and bless, sanctify, and seal them in the Name of the Father, and of the Son, and of the Holy Spirit (Rūḥā d'Qudšā). By the power of Your Name may this bread and chalice become the Holy Body and Blood of Christ.\n\n[Doxology — p. 194]\nC: And on earth and in Heaven, we all together worthily confess, adore and glorify the Father, and the Son and the Holy Spirit (Rūḥā d'Qudšā), now, † always and forever.\nA: Amen."
+        }
+      ],
+      "nextPage": 120
+    },
+    "third": {
+      "id": "third",
+      "name": "Third Qūdāšā — Anaphora of Mar Nestorius",
+      "page": 195,
+      "cycles": [
+        {
+          "title": "First G'hāntā Cycle",
+          "page": 198,
+          "rubric": "Auto-selected on Epiphany (Jan 6), Friday of St. John the Baptist, Memorial of Greek Fathers, Wednesday of Three Days Fast, and Maundy Thursday.",
+          "text": "C: Bless, O Lord (Bārek Mār). Pray for me, brothers and sisters, that this Qurbana may be fulfilled through my hands.\n\nA: May God the Lord of all, strengthen you to fulfil His Will. May He accept this Qurbana and be pleased with this sacrifice you offer for yourself, for us, and for the whole world. Amen.\n\n[First Prayer of Inclination — G'hāntā, p. 199]\nC: I glorify You Lord, who find the lost and gather the dispersed. Glory to You, who draw near those who are far and bring back the wayward to the knowledge of truth.\n\n[Doxology — Qānōnā, p. 200]\nC: O God the Father of Truth, we offer glory, honour, thanksgiving, and worship to You and to Your Only Begotten Son, our Lord Jesus Christ (Išō Mšihā), and to Your living, holy, and life-giving Spirit, now, † always, and forever.\nA: Amen.\n\n[Salutation & Giving of Peace, p. 200]\nC: Peace be with you.\nA: With you and with your spirit.\nD: My brothers and sisters, give peace in the love of Christ."
+        },
+        {
+          "title": "Dialogue Prayer & Second G'hāntā Cycle",
+          "page": 204,
+          "rubric": "Includes the extended solemn dialogue of Mar Nestorius.",
+          "text": "C: The grace of our Lord Jesus Christ (Išō Mšihā), the love of God the Father, and the communion of the Holy Spirit (Rūḥā d'Qudšā) be with us all now, † always, and forever.\nA: Amen.\n\nC: Let your minds be on high, in the awesome place of glory where the Cherubim and the Seraphim unceasingly acclaim Holy, Holy, Holy.\nA: Towards You, O glorious King, the God of Abraham, Isaac and Jacob.\n\nC: The living and wholesome Qurbana of our First-born is offered to God, the Lord of all, for all creatures without exception.\nA: It is right and just.\n\nD: Peace be with us."
+        },
+        {
+          "title": "Third G'hāntā Cycle & Institution Narrative",
+          "page": 212,
+          "rubric": "All bow in reverence after the words of consecration.",
+          "text": "C: O Good Lord and merciful Father, together with these heavenly hosts, we also proclaim, for truly You are Holy, glorious, high and exalted above all.\n\nC: At the time of the Passover, Jesus took bread in His holy, spotless and undefiled hands (takes the paten) and blessed † broke, and ate it and gave it to His disciples saying: \"This is My Body which is broken for you for the forgiveness of sins. Take this all of you and eat of it.\"\nA: Amen.\n\nC: Likewise (takes the chalice), He mixed the cup with wine and water, and blessed † gave thanks and drank. And giving it to His disciples, He said: \"This is My Blood of the New Covenant which is shed for many for the forgiveness of sins. Take this all of you and drink from it.\"\nA: Amen.\n\nC: \"Do this in memory of Me until I come again.\"\n\n[Doxology — p. 218]\nC: O adorable Father, we offer praise, honour, thanksgiving and worship to You, and to Your glorious Son and to the living and life-giving Holy Spirit (Rūḥā d'Qudšā), now, † always, and forever.\nA: Amen."
+        },
+        {
+          "title": "Fourth & Fifth G'hāntā Cycles & Epiclesis",
+          "page": 219,
+          "rubric": "Continue the common order of the Qurbana on page 120 after the final Amen.",
+          "text": "C: Lord God, Almighty Father, we commemorate the salvation given us and all that have been done for us.\n\n[Epiclesis — p. 232]\nD: Pray in silence and reverence. Peace be with us.\n\nC: My Lord, may the grace of the Holy Spirit (Rūḥā d'Qudšā) come, dwell and rest upon this Qurbana which we offer before You; bless and consecrate this bread and this cup and perfect them to be the Body and Blood of our Lord Jesus Christ (Išō Mšihā).\n\n[Doxology — p. 235]\nC: Glory, honour, dominion and exaltation to You Lord, to Your Only Begotten and to Your living, and life-giving Spirit, now, † always and forever.\nA: Amen."
+        }
+      ],
+      "nextPage": 120
+    }
+  }
+}

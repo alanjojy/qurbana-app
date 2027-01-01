@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <meta name="theme-color" content="#1a1d24" />
+  <link rel="manifest" href="manifest.json" />
+  <title>Syro-Malabar Holy Qurbana (English 2025 Taksa)</title>
+  <style>
+    :root {
+      --bg: #f7f4ee;
+      --surface: #ffffff;
+      --surface-alt: #f0ebe1;
+      --text: #221f1f;
+      --text-muted: #5c544d;
+      --rubric: #9e1b32;
+      --accent: #9a7228;
+      --accent-soft: rgba(154, 114, 40, 0.12);
+      --border: #dfd6c7;
+      --badge-bg: #efe7d8;
+      --badge-text: #5b4316;
+      --shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+      --font-scale: 1;
+      --radius: 12px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #1a1d24;
+      --surface: #222630;
+      --surface-alt: #292e3a;
+      --text: #e6e8ed;
+      --text-muted: #9aa3b2;
+      --rubric: #e07070;
+      --accent: #d4af63;
+      --accent-soft: rgba(212, 175, 99, 0.14);
+      --border: #323846;
+      --badge-bg: #2e3442;
+      --badge-text: #e0c482;
+      --shadow: 0 4px 16px rgba(0, 0, 0, 0.28);
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.55;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    body { padding-bottom: 115px; }
+
+    /* Sticky Topbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      padding: 10px 14px;
+    }
+    .topbar-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .topbar-row-1 {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .topbar-row-2 {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-cross {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 16px;
+      border: 1px solid var(--accent);
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 14.5px;
+      font-weight: 700;
+    }
+    .brand-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .topbar-select-group {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex: 1 1 170px;
+      min-width: 140px;
+    }
+    .topbar-select-group label {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+    .topbar-select-group select,
+    .topbar-select-group input[type="date"] {
+      width: 100%;
+      background: var(--surface-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 5px 8px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .seg-toggle {
+      display: inline-flex;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 2px;
+    }
+    .seg-toggle button {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      padding: 4px 9px;
+      font-size: 11.5px;
+      font-weight: 600;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .seg-toggle button.active {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+    }
+
+    .icon-btn {
+      background: var(--surface-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 4px 9px;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .icon-btn:hover { border-color: var(--accent); }
+
+    /* Tabs */
+    .tabs {
+      max-width: 1040px;
+      margin: 12px auto 0;
+      padding: 0 14px;
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+    }
+    .tab-btn {
+      background: var(--surface);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .tab-btn.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1040px;
+      margin: 12px auto;
+      padding: 0 14px;
+    }
+
+    /* Status Strip */
+    .status-banner {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      font-size: 12px;
+      box-shadow: var(--shadow);
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--badge-bg);
+      color: var(--badge-text);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+    .pill.season {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--accent);
+    }
+
+    /* Liturgy Cards */
+    .liturgy-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+      font-size: calc(15.5px * var(--font-scale));
+    }
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+      margin-bottom: 10px;
+    }
+    .card-title {
+      margin: 0;
+      font-size: calc(16px * var(--font-scale));
+      font-weight: 700;
+      color: var(--accent);
+    }
+    .card-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    .page-badge {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+    .music-badge {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+    .posture-badge {
+      background: rgba(224, 112, 112, 0.14);
+      color: var(--rubric);
+      border: 1px solid var(--rubric);
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .toolbar-inline {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .toolbar-inline select {
+      background: var(--surface-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 5px 9px;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+    .play-btn {
+      background: var(--accent);
+      color: #16191f;
+      border: none;
+      border-radius: 7px;
+      padding: 5px 11px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .rubric {
+      color: var(--rubric);
+      font-style: italic;
+      font-size: 0.88em;
+      margin: 4px 0 10px;
+    }
+    .role-tag {
+      font-weight: 800;
+      color: var(--rubric);
+      margin-right: 4px;
+    }
+    .hymn-lines, .prose-text {
+      white-space: pre-line;
+      margin: 4px 0 10px;
+      line-height: 1.62;
+    }
+    .syriac-inline {
+      color: var(--text-muted);
+      font-style: italic;
+      font-size: 0.92em;
+    }
+
+    /* Hidden states */
+    body.hide-rubrics .rubric,
+    body.hide-rubrics .posture-badge { display: none !important; }
+    body.hide-syriac .syriac-inline { display: none !important; }
+    body.hide-music .music-badge { display: none !important; }
+
+    /* Readings */
+    details.reading-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin: 8px 0;
+    }
+    details.reading-box summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--accent);
+      font-size: 0.94em;
+    }
+    details.reading-box .reading-body {
+      margin-top: 8px;
+      white-space: pre-line;
+      font-size: 0.94em;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      width: 100%;
+      max-width: 440px;
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+    }
+    .modal h2 { margin: 0 0 12px; font-size: 16px; }
+    .setting-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 9px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 13.5px;
+    }
+
+    /* Audio Deck */
+    .audio-deck {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 60;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      box-shadow: 0 -4px 16px rgba(0,0,0,0.22);
+      padding: 10px 14px;
+    }
+    .audio-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .track-title { font-size: 13px; font-weight: 700; display: block; }
+    .track-sub { font-size: 11px; color: var(--text-muted); }
+
+    @media print {
+      .topbar, .tabs, .status-banner, .audio-deck, .toolbar-inline, .play-btn, .modal-backdrop {
+        display: none !important;
+      }
+      body { background: #fff !important; color: #000 !important; padding-bottom: 0 !important; }
+      .liturgy-card { border: none !important; box-shadow: none !important; background: #fff !important; color: #000 !important; }
+      .card-title { color: #000 !important; }
+      .rubric, .role-tag { color: #900 !important; }
+      body.print-no-music .music-badge { display: none !important; }
+    }
+  </style>
+</head>
+<body class="role-celebrant">
+
+  <!-- Sticky Topbar with Direct Order of Mass & Propria Controls -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-row-1">
+        <div class="brand">
+          <div class="brand-cross">✝</div>
+          <div>
+            <h1>Syro-Malabar Holy Qurbana</h1>
+            <div class="brand-sub">English 2025 Taksa · Rāzā, 3 Qūdāšē &amp; Propria</div>
+          </div>
+        </div>
+        <div class="controls-row">
+          <div class="seg-toggle" role="group" aria-label="Role">
+            <button id="roleCelebBtn" class="active" onclick="setRole('celebrant')">Celebrant</button>
+            <button id="roleAllBtn" onclick="setRole('all')">All (People/Choir)</button>
+          </div>
+          <button class="icon-btn" onclick="adjustFont(-0.08)">A-</button>
+          <button class="icon-btn" onclick="adjustFont(0.08)">A+</button>
+          <button class="icon-btn" id="themeBtn" onclick="toggleTheme()">☀ Light</button>
+          <button class="icon-btn" onclick="openSettings()">⚙</button>
+          <button class="icon-btn" onclick="window.print()">🖨 PDF</button>
+        </div>
+      </div>
+
+      <!-- Second Row in Topbar: Always-Accessible Date, Order of Mass, and Propria Switchers -->
+      <div class="topbar-row-2">
+        <div class="topbar-select-group" style="flex: 0 1 180px;">
+          <label for="liturgyDate">Date</label>
+          <input type="date" id="liturgyDate" value="2027-01-02" onchange="renderQurbana()" />
+        </div>
+        <div class="topbar-select-group">
+          <label for="qudasaSelect">Order of Mass</label>
+          <select id="qudasaSelect" onchange="renderQurbana()">
+            <option value="auto">Auto (By Date)</option>
+            <option value="first">1st — Mar Addai &amp; Mar Mari (p. 100)</option>
+            <option value="second">2nd — Mar Theodore (p. 165)</option>
+            <option value="third">3rd — Mar Nestorius (p. 195)</option>
+          </select>
+        </div>
+        <div class="topbar-select-group">
+          <label for="propriaSelect">Propria / Season</label>
+          <select id="propriaSelect" onchange="renderQurbana()">
+            <option value="auto">Auto (By Date)</option>
+            <option value="annunciation">Season: Annunciation (p. 239)</option>
+            <option value="nativity">Season: Nativity (p. 252)</option>
+            <option value="epiphany">Season: Epiphany (p. 265)</option>
+            <option value="great_fast">Season: Great Fast (p. 277)</option>
+            <option value="resurrection">Season: Resurrection (p. 289)</option>
+            <option value="apostles">Season: Apostles (p. 302)</option>
+            <option value="summer">Season: Summer (p. 316)</option>
+            <option value="elijah">Season: Elijah, Cross &amp; Moses (p. 329)</option>
+            <option value="dedication">Season: Dedication of Church (p. 342)</option>
+            <option value="feast_epiphany">Feast: Epiphany (p. 359)</option>
+            <option value="feast_ascension">Feast: Ascension (p. 373)</option>
+            <option value="feast_pentecost">Feast: Pentecost (p. 388)</option>
+            <option value="feast_transfig">Feast: Transfiguration (p. 401)</option>
+            <option value="feast_cross">Feast: Exaltation of Cross (p. 415)</option>
+            <option value="three_days">Fast: Three Days Fast (p. 587)</option>
+            <option value="dead">Commemoration of Dead (p. 599)</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab-btn active" onclick="switchTab('qurbana', this)">Holy Qurbana Order</button>
+    <button class="tab-btn" onclick="switchTab('extra', this)">Extra Songs &amp; Hymns</button>
+    <button class="tab-btn" onclick="switchTab('postures', this)">Postures &amp; Rules (p. xv–xxiv)</button>
+  </nav>
+
+  <main class="container">
+    <div class="status-banner" id="statusStrip"></div>
+    <div id="tab-qurbana"></div>
+
+    <div id="tab-extra" style="display:none;">
+      <div class="liturgy-card">
+        <div class="card-header">
+          <h3 class="card-title">Mārān Išō — Hymn of Praise (Tešbohtā)</h3>
+          <div class="card-meta">
+            <span class="page-badge">Book p. 649–651</span>
+            <span class="music-badge">Key: TBD · 4/4 · -- BPM</span>
+          </div>
+        </div>
+        <div class="toolbar-inline">
+          <button class="play-btn" onclick="loadTrack('Mārān Išō (p. 649)', 'Key: TBD · 4/4 · -- BPM', 'audio/maran_iso_vocal.mp3', 'audio/maran_iso_karaoke.mp3')">▶ Play</button>
+        </div>
+        <div class="hymn-lines" id="extraMaranIso"></div>
+      </div>
+    </div>
+
+    <div id="tab-postures" style="display:none;">
+      <div class="liturgy-card">
+        <div class="card-header">
+          <h3 class="card-title">Postures &amp; Auto-Switching Rules (2025 Taksa)</h3>
+          <span class="page-badge">p. xv–xxiv</span>
+        </div>
+        <p><strong>Auto-Switching of the 3 Qūdāšē (General Instruction #25, p. xvii):</strong></p>
+        <ul>
+          <li><strong>1st Qūdāšā (Mar Addai &amp; Mar Mari, p. 100):</strong> Monday after Palm Sunday until the end of Dedication of the Church.</li>
+          <li><strong>2nd Qūdāšā (Mar Theodore, p. 165):</strong> First Sunday of Annunciation through Palm Sunday (inclusive).</li>
+          <li><strong>3rd Qūdāšā (Mar Nestorius, p. 195):</strong> Epiphany (Jan 6), Friday of St. John the Baptist, Memorial of Greek Fathers, Wednesday of Three Days Fast, and Maundy Thursday.</li>
+        </ul>
+      </div>
+    </div>
+  </main>
+
+  <div class="modal-backdrop" id="settingsModal" onclick="if(event.target.id==='settingsModal')closeSettings()">
+    <div class="modal">
+      <h2>Display &amp; Default Settings</h2>
+      <div class="setting-row">
+        <label for="optRubrics">Show Rubrics &amp; Postures</label>
+        <input type="checkbox" id="optRubrics" checked onchange="applyDisplaySettings()" />
+      </div>
+      <div class="setting-row">
+        <label for="optSyriac">Show Syriac in Brackets</label>
+        <input type="checkbox" id="optSyriac" checked onchange="applyDisplaySettings()" />
+      </div>
+      <div class="setting-row">
+        <label for="optMusic">Show Musical Key / Time / BPM</label>
+        <input type="checkbox" id="optMusic" checked onchange="applyDisplaySettings()" />
+      </div>
+      <div class="setting-row">
+        <label for="optPrintMusic">Include Musical Details in PDF</label>
+        <input type="checkbox" id="optPrintMusic" checked onchange="applyDisplaySettings()" />
+      </div>
+      <div class="setting-row">
+        <label for="defaultHymnStyle">Default Hymn Style</label>
+        <select id="defaultHymnStyle" onchange="saveDefaultHymnStyle()" style="padding:4px 8px;border-radius:6px;background:var(--surface-alt);color:var(--text);border:1px solid var(--border);">
+          <option value="hymnA">Common Hymn A</option>
+          <option value="hymnB">Common Hymn B (Syriac Tune)</option>
+          <option value="seasonal">Seasonal / Feast Hymn</option>
+        </select>
+      </div>
+      <div style="margin-top:14px;text-align:right;">
+        <button class="icon-btn" onclick="closeSettings()">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <audio id="audioPlayer" preload="none"></audio>
+
+  <footer class="audio-deck">
+    <div class="audio-inner">
+      <div>
+        <span class="track-title" id="playerTitle">No track selected</span>
+        <span class="track-sub" id="playerMeta">Tap ▶ Play on any hymn (uses audio/ MP3s when hosted)</span>
+      </div>
+      <div class="controls-row">
+        <button class="icon-btn" id="playPauseBtn" onclick="togglePlay()">▶ Play</button>
+        <button class="icon-btn" id="loopBtn" onclick="toggleLoop()">🔁 Loop: Off</button>
+        <div class="seg-toggle">
+          <button id="vocalBtn" class="active" onclick="setTrackMode('vocal')">Full Vocal</button>
+          <button id="karaokeBtn" onclick="setTrackMode('karaoke')">Karaoke</button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    let DATA_RAZA = null;
+    let DATA_QUDASHE = null;
+    let DATA_PROPRIA = null;
+    let DATA_READINGS = null;
+    let DATA_MUSIC = null;
+
+    const audioEl = document.getElementById('audioPlayer');
+    let currentDefaultStyle = localStorage.getItem('qurbana_default_hymn') || 'hymnA';
+    let isLoop = false;
+    let trackMode = 'vocal';
+    let activeVocalUrl = '';
+    let activeKaraokeUrl = '';
+    let activeTrackTitle = '';
+    let fontScale = 1;
+
+    function getEaster(year) {
+      const f = Math.floor;
+      const G = year % 19;
+      const C = f(year / 100);
+      const H = (C - f(C / 4) - f((8 * C + 13) / 25) + 19 * G + 15) % 30;
+      const I = H - f(H / 28) * (1 - f(29 / (H + 1)) * f((21 - G) / 11));
+      const J = (year + f(year / 4) + I + 2 - C + f(C / 4)) % 7;
+      const L = I - J;
+      const month = 3 + f((L + 40) / 44);
+      const day = L + 28 - 31 * f(month / 4);
+      return new Date(year, month - 1, day);
+    }
+
+    function getLiturgicalInfo(dateStr) {
+      const [y, m, d] = dateStr.split('-').map(Number);
+      const dt = new Date(y, m - 1, d);
+      const easter = getEaster(y);
+      const diffEaster = Math.round((dt - easter) / 86400000);
+
+      if (m === 1 && d === 6) return { season: 'feast_epiphany', label: 'Feast of Epiphany (Denhā)', week: 'Feast Day', qudasa: 'third', page: 359 };
+      if (m === 8 && d === 6) return { season: 'feast_transfig', label: 'Transfiguration of the Lord', week: 'Feast Day', qudasa: 'first', page: 401 };
+      if (m === 9 && d === 14) return { season: 'feast_cross', label: 'Exaltation of the Holy Cross', week: 'Feast Day', qudasa: 'first', page: 415 };
+      if (diffEaster === 39) return { season: 'feast_ascension', label: 'Feast of Ascension', week: 'Week 6 of Resurrection', qudasa: 'first', page: 373 };
+      if (diffEaster === 49) return { season: 'feast_pentecost', label: 'Feast of Pentecost', week: 'Start of Apostles', qudasa: 'first', page: 388 };
+      if (diffEaster === -4) return { season: 'great_fast', label: 'Maundy Thursday (Peṣahā)', week: 'Holy Week', qudasa: 'third', page: 277 };
+      if (diffEaster >= -69 && diffEaster <= -67) return { season: 'three_days', label: 'Three Days Fast', week: diffEaster === -67 ? 'Wednesday' : 'Fast Day', qudasa: diffEaster === -67 ? 'third' : 'second', page: 587 };
+      if ((m === 12 && d >= 25) || (m === 1 && d < 6)) return { season: 'nativity', label: 'Season of Nativity (Yaldā)', week: d <= 7 && m === 1 ? 'Week 2' : 'Week 1', qudasa: 'second', page: 252 };
+      if ((m === 1 && d >= 6) || diffEaster < -48) return { season: 'epiphany', label: 'Season of Epiphany (Denhā)', week: 'Season Week', qudasa: 'second', page: 265 };
+      if (diffEaster >= -48 && diffEaster < 0) return { season: 'great_fast', label: 'Great Fast (Ṣaumā Rambā)', week: `Week ${Math.floor((diffEaster + 48) / 7) + 1}`, qudasa: diffEaster <= -7 ? 'second' : 'first', page: 277 };
+      if (diffEaster >= 0 && diffEaster < 49) return { season: 'resurrection', label: 'Season of Resurrection (Qyamtā)', week: `Week ${Math.floor(diffEaster / 7) + 1}`, qudasa: 'first', page: 289 };
+      if (diffEaster >= 49 && diffEaster < 98) return { season: 'apostles', label: 'Season of Apostles (Šlīḥē)', week: `Week ${Math.floor((diffEaster - 49) / 7) + 1}`, qudasa: 'first', page: 302 };
+      if (diffEaster >= 98 && diffEaster < 147) return { season: 'summer', label: 'Season of Summer (Qaiṭā)', week: `Week ${Math.floor((diffEaster - 98) / 7) + 1}`, qudasa: 'first', page: 316 };
+      return { season: 'elijah', label: 'Elijah, Cross and Moses', week: 'Season Week', qudasa: 'first', page: 329 };
+    }
+
+    function formatLiturgicalText(raw) {
+      return (raw || '')
+        .replace(/^(C:|D:|A:|Ch:|C&D:)/gm, '<span class="role-tag">$1</span>')
+        .replace(/\((Mārā d'kōl[^)]*|Rūḥā d'Qudšā|Mšihā|Išō Mšihā|Bārek Mār)\)/g, '<span class="syriac-inline">($1)</span>');
+    }
+
+    async function loadJsonData() {
+      try {
+        const [r, q, p, rd, m] = await Promise.all([
+          fetch('./data/order_raza.json').then(res => res.ok ? res.json() : null),
+          fetch('./data/qudashe.json').then(res => res.ok ? res.json() : null),
+          fetch('./data/propria.json').then(res => res.ok ? res.json() : null),
+          fetch('./data/readings_2027_2028.json').then(res => res.ok ? res.json() : null),
+          fetch('./data/music_meta.json').then(res => res.ok ? res.json() : null)
+        ]);
+        DATA_RAZA = r;
+        DATA_QUDASHE = q;
+        DATA_PROPRIA = p;
+        DATA_READINGS = rd;
+        DATA_MUSIC = m;
+      } catch (err) {
+        console.warn('Running without external JSON files (open via local server / GitHub Pages to load data/*.json).');
+      }
+      renderQurbana();
+    }
+
+    function getMusicInfo(optKey, secId, seasonKey) {
+      if (!DATA_MUSIC || !DATA_MUSIC.tracks) return 'Key: TBD · 4/4 · -- BPM';
+      const candidates = [
+        `${seasonKey}_${secId}`,
+        `${secId}_${optKey}`,
+        secId
+      ];
+      for (const k of candidates) {
+        const t = DATA_MUSIC.tracks[k];
+        if (t) {
+          const bpm = t.tempoBpm ? `${t.tempoBpm} BPM` : '-- BPM';
+          return `Key: ${t.key || 'TBD'} · ${t.timeSignature || '4/4'} · ${bpm}`;
+        }
+      }
+      return 'Key: TBD · 4/4 · -- BPM';
+    }
+
+    function renderQurbana() {
+      const dateVal = document.getElementById('liturgyDate').value || '2027-01-02';
+      const info = getLiturgicalInfo(dateVal);
+      const qOverride = document.getElementById('qudasaSelect').value;
+      const pOverride = document.getElementById('propriaSelect').value;
+
+      const activeQudasa = qOverride === 'auto' ? info.qudasa : qOverride;
+      const activePropria = pOverride === 'auto' ? info.season : pOverride;
+
+      const qNames = {
+        first: '1st Qūdāšā — Mar Addai & Mar Mari (p. 100)',
+        second: '2nd Qūdāšā — Mar Theodore (p. 165)',
+        third: '3rd Qūdāšā — Mar Nestorius (p. 195)'
+      };
+
+      const pObj = DATA_PROPRIA && (DATA_PROPRIA.seasons[activePropria] || DATA_PROPRIA.special[activePropria] || DATA_PROPRIA.feastsOfOurLord[activePropria]);
+      const pLabel = pObj ? pObj.name : info.label;
+
+      document.getElementById('statusStrip').innerHTML = `
+        <span class="pill season">${pLabel} · ${info.week}</span>
+        <span class="pill">${qNames[activeQudasa]}</span>
+        <span class="pill">${DATA_RAZA ? 'Live JSON Loaded ✓' : 'Serve over HTTP to load data/*.json'}</span>
+      `;
+
+      const container = document.getElementById('tab-qurbana');
+      container.innerHTML = '';
+
+      if (!DATA_RAZA || !DATA_RAZA.sections) {
+        container.innerHTML = `<div class="liturgy-card"><h3 class="card-title">JSON Data Ready to Load</h3><p class="prose-text">Open this folder through a local server (e.g., VS Code Live Server, <code>python -m http.server</code>, GitHub Pages, or Cloudflare Pages) so your browser can load <code>data/order_raza.json</code>, <code>data/qudashe.json</code>, <code>data/propria.json</code>, <code>data/readings_2027_2028.json</code>, and <code>data/music_meta.json</code>.</p></div>`;
+        return;
+      }
+
+      DATA_RAZA.sections.forEach(sec => {
+        // Insert selected Anaphora (Qūdāšā) right after the Creed
+        const card = document.createElement('article');
+        card.className = 'liturgy-card';
+
+        const mergedOptions = { ...sec.options };
+        if (pObj && sec.id === 'opening' && pObj.opening) {
+          mergedOptions.seasonal = { label: `Seasonal (${pObj.name})`, page: pObj.opening.page, isMusic: false, text: pObj.opening.text };
+        }
+        if (pObj && sec.id === 'psalms' && pObj.psalms) {
+          mergedOptions.seasonal = { label: pObj.psalms.label || `Seasonal (${pObj.name})`, page: pObj.psalms.page, isMusic: !!pObj.psalms.isMusic, audioVocal: pObj.psalms.audioVocal || '', audioKaraoke: pObj.psalms.audioKaraoke || '', text: pObj.psalms.text };
+        }
+        if (pObj && sec.id === 'zumara' && pObj.halleluia) {
+          mergedOptions.seasonal = { label: pObj.halleluia.label || `Seasonal (${pObj.name})`, page: pObj.halleluia.page, isMusic: !!pObj.halleluia.isMusic, audioVocal: pObj.halleluia.audioVocal || '', audioKaraoke: pObj.halleluia.audioKaraoke || '', text: pObj.halleluia.text };
+        }
+        if (pObj && sec.id === 'karozuta' && pObj.karozuta) {
+          mergedOptions.seasonal = { label: `Seasonal (${pObj.name})`, page: pObj.karozuta.page, isMusic: false, text: pObj.karozuta.text };
+        }
+        if (pObj && sec.id === 'thanksgiving' && pObj.thanksgiving) {
+          mergedOptions.seasonal = { label: `Seasonal (${pObj.name})`, page: pObj.thanksgiving.page, isMusic: false, text: pObj.thanksgiving.text };
+        }
+        if (pObj && sec.id === 'hutama' && pObj.hutama) {
+          mergedOptions.seasonal = { label: pObj.hutama.label || `Seasonal (${pObj.name})`, page: pObj.hutama.page, isMusic: !!pObj.hutama.isMusic, audioVocal: pObj.hutama.audioVocal || '', audioKaraoke: pObj.hutama.audioKaraoke || '', text: pObj.hutama.text };
+        }
+
+        const optKeys = Object.keys(mergedOptions);
+        const preferred = sec.defaultOption && mergedOptions[sec.defaultOption]
+          ? sec.defaultOption
+          : (mergedOptions[currentDefaultStyle] ? currentDefaultStyle : optKeys[0]);
+        const opt = mergedOptions[preferred];
+        const musicStr = getMusicInfo(preferred, sec.id, activePropria);
+
+        // Readings block injection
+        let extraHtml = '';
+        if (sec.id === 'readings_prompts' && DATA_READINGS && DATA_READINGS.dates && DATA_READINGS.dates[dateVal]) {
+          const dayR = DATA_READINGS.dates[dateVal].readings;
+          extraHtml = Object.entries(dayR).map(([rk, rv]) => `
+            <details class="reading-box">
+              <summary>${rk.toUpperCase()} — ${rv.ref}</summary>
+              <div class="reading-body">${rv.text}</div>
+            </details>
+          `).join('');
+        }
+
+        card.dataset.secId = sec.id;
+        card.dataset.seasonKey = activePropria;
+        card.dataset.options = JSON.stringify(mergedOptions);
+
+        const selHtml = optKeys.length > 1
+          ? `<select id="sel_${sec.id}" onchange="updateSectionOption('${sec.id}')">${optKeys.map(k => `<option value="${k}" ${k===preferred?'selected':''}>${mergedOptions[k].label}</option>`).join('')}</select>`
+          : '';
+
+        card.innerHTML = `
+          <div class="card-header">
+            <h3 class="card-title">${sec.title}</h3>
+            <div class="card-meta">
+              ${sec.posture ? `<span class="posture-badge">${sec.posture}</span>` : ''}
+              <span class="page-badge" id="pg_${sec.id}">Book p. ${opt.page || sec.page}</span>
+              <span class="music-badge" id="mus_${sec.id}" style="display:${opt.isMusic?'inline-block':'none'}">${musicStr}</span>
+            </div>
+          </div>
+          ${sec.rubric ? `<div class="rubric">${sec.rubric}</div>` : ''}
+          <div class="toolbar-inline">
+            ${selHtml}
+            <button class="play-btn" id="play_${sec.id}" style="display:${opt.isMusic?'inline-block':'none'}" onclick="playSection('${sec.id}')">▶ Play</button>
+          </div>
+          <div id="body_${sec.id}" class="${opt.isMusic?'hymn-lines':'prose-text'}">${formatLiturgicalText(opt.text)}</div>
+          ${extraHtml}
+        `;
+        container.appendChild(card);
+
+        if (sec.id === 'creed' && DATA_QUDASHE && DATA_QUDASHE.qudashe[activeQudasa]) {
+          const qObj = DATA_QUDASHE.qudashe[activeQudasa];
+          const qCard = document.createElement('article');
+          qCard.className = 'liturgy-card';
+          qCard.innerHTML = `
+            <div class="card-header">
+              <h3 class="card-title">${qObj.name}</h3>
+              <div class="card-meta">
+                <span class="posture-badge">Stand</span>
+                <span class="page-badge">Book p. ${qObj.page}</span>
+              </div>
+            </div>
+            ${qObj.cycles.map(c => `
+              <div style="margin-top:14px;padding-top:10px;border-top:1px solid var(--border);">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+                  <strong style="color:var(--accent);">${c.title}</strong>
+                  <span class="page-badge">p. ${c.page}</span>
+                </div>
+                ${c.rubric ? `<div class="rubric">${c.rubric}</div>` : ''}
+                <div class="prose-text">${formatLiturgicalText(c.text)}</div>
+              </div>
+            `).join('')}
+          `;
+          container.appendChild(qCard);
+        }
+      });
+
+      const maran = DATA_RAZA.sections.find(s => s.id === 'maran_iso');
+      if (maran && maran.options.hymnA) {
+        document.getElementById('extraMaranIso').textContent = maran.options.hymnA.text;
+      }
+    }
+
+    function updateSectionOption(secId) {
+      const card = document.querySelector(`[data-sec-id="${secId}"]`);
+      const options = JSON.parse(card.dataset.options);
+      const selKey = document.getElementById(`sel_${secId}`).value;
+      const opt = options[selKey];
+      document.getElementById(`pg_${secId}`).textContent = `Book p. ${opt.page || ''}`;
+      const musEl = document.getElementById(`mus_${secId}`);
+      const playEl = document.getElementById(`play_${secId}`);
+      if (opt.isMusic) {
+        musEl.style.display = 'inline-block';
+        musEl.textContent = getMusicInfo(selKey, secId, card.dataset.seasonKey);
+        playEl.style.display = 'inline-block';
+      } else {
+        musEl.style.display = 'none';
+        playEl.style.display = 'none';
+      }
+      const bodyEl = document.getElementById(`body_${secId}`);
+      bodyEl.className = opt.isMusic ? 'hymn-lines' : 'prose-text';
+      bodyEl.innerHTML = formatLiturgicalText(opt.text);
+    }
+
+    function playSection(secId) {
+      const card = document.querySelector(`[data-sec-id="${secId}"]`);
+      const options = JSON.parse(card.dataset.options);
+      const selEl = document.getElementById(`sel_${secId}`);
+      const key = selEl ? selEl.value : Object.keys(options)[0];
+      const opt = options[key];
+      const title = card.querySelector('.card-title').textContent;
+      loadTrack(title, document.getElementById(`mus_${secId}`).textContent, opt.audioVocal || '', opt.audioKaraoke || '');
+    }
+
+    function loadTrack(title, meta, vocalUrl, karaokeUrl) {
+      activeTrackTitle = title;
+      activeVocalUrl = vocalUrl;
+      activeKaraokeUrl = karaokeUrl;
+      const url = trackMode === 'vocal' ? vocalUrl : karaokeUrl;
+      document.getElementById('playerTitle').textContent = `${title} (${trackMode === 'vocal' ? 'Full Vocal' : 'Karaoke'})`;
+      document.getElementById('playerMeta').textContent = url ? `${meta} · ${url}` : `${meta} · No MP3 linked yet`;
+      if (url) {
+        audioEl.src = url;
+        audioEl.loop = isLoop;
+        audioEl.play().catch(() => {});
+        document.getElementById('playPauseBtn').textContent = '⏸ Pause';
+      }
+    }
+
+    function togglePlay() {
+      if (!audioEl.src) return;
+      if (audioEl.paused) {
+        audioEl.play().catch(() => {});
+        document.getElementById('playPauseBtn').textContent = '⏸ Pause';
+      } else {
+        audioEl.pause();
+        document.getElementById('playPauseBtn').textContent = '▶ Play';
+      }
+    }
+
+    function toggleLoop() {
+      isLoop = !isLoop;
+      audioEl.loop = isLoop;
+      document.getElementById('loopBtn').textContent = `🔁 Loop: ${isLoop ? 'On' : 'Off'}`;
+    }
+
+    function setTrackMode(mode) {
+      trackMode = mode;
+      document.getElementById('vocalBtn').classList.toggle('active', mode === 'vocal');
+      document.getElementById('karaokeBtn').classList.toggle('active', mode === 'karaoke');
+      if (activeTrackTitle) loadTrack(activeTrackTitle, document.getElementById('playerMeta').textContent.split(' · ')[0], activeVocalUrl, activeKaraokeUrl);
+    }
+
+    function setRole(role) {
+      document.body.classList.toggle('role-celebrant', role === 'celebrant');
+      document.body.classList.toggle('role-all', role === 'all');
+      document.getElementById('roleCelebBtn').classList.toggle('active', role === 'celebrant');
+      document.getElementById('roleAllBtn').classList.toggle('active', role === 'all');
+    }
+
+    function adjustFont(delta) {
+      fontScale = Math.min(1.45, Math.max(0.82, fontScale + delta));
+      document.documentElement.style.setProperty('--font-scale', fontScale.toFixed(2));
+    }
+
+    function toggleTheme() {
+      const html = document.documentElement;
+      const isDark = html.getAttribute('data-theme') === 'dark';
+      html.setAttribute('data-theme', isDark ? 'light' : 'dark');
+      document.getElementById('themeBtn').textContent = isDark ? '☾ Dark' : '☀ Light';
+    }
+
+    function switchTab(tab, btn) {
+      ['qurbana', 'extra', 'postures'].forEach(t => {
+        document.getElementById(`tab-${t}`).style.display = t === tab ? 'block' : 'none';
+      });
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    function openSettings() { document.getElementById('settingsModal').classList.add('open'); }
+    function closeSettings() { document.getElementById('settingsModal').classList.remove('open'); }
+
+    function applyDisplaySettings() {
+      document.body.classList.toggle('hide-rubrics', !document.getElementById('optRubrics').checked);
+      document.body.classList.toggle('hide-syriac', !document.getElementById('optSyriac').checked);
+      document.body.classList.toggle('hide-music', !document.getElementById('optMusic').checked);
+      document.body.classList.toggle('print-no-music', !document.getElementById('optPrintMusic').checked);
+    }
+
+    function saveDefaultHymnStyle() {
+      currentDefaultStyle = document.getElementById('defaultHymnStyle').value;
+      localStorage.setItem('qurbana_default_hymn', currentDefaultStyle);
+      renderQurbana();
+    }
+
+    document.getElementById('defaultHymnStyle').value = currentDefaultStyle;
+    loadJsonData();
+
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    }
+  </script>
+</body>
+</html>

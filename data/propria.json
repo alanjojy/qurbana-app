@@ -1,0 +1,258 @@
+{
+  "meta": {
+    "title": "Propria — Syro-Malabar Holy Qurbana (English 2025 Taksa)",
+    "edition": "English 2025 Taksa (Prot. No. 0333/2025, effective Sept 8, 2025)",
+    "pages": "237–612",
+    "priorityOrder": [
+      "1. Feasts of Our Lord (Maranaya)",
+      "2. Special Fasts & Commemorations (Three Days Fast, Commemoration of the Dead)",
+      "3. Feasts of Saints & Marian Feasts",
+      "4. Current Liturgical Season"
+    ]
+  },
+  "seasons": {
+    "annunciation": {
+      "name": "Season of Annunciation (Sūbārā)",
+      "page": 239,
+      "opening": {
+        "page": 239,
+        "text": "C: O Lord our God, we adore and praise You, for, through the incarnation of Christ (Mšihā), Your Son, You fulfilled Your promise of salvation. We thank You, for, in Christ (Mšihā), You reconciled us with You, and in Your infinite mercy, You granted us the right to be the children of God. Bless us to celebrate worthily this Holy Qurbānā for the renewal and redemption of the human race. The Lord of all, forever (Mārā d'kōl, l'almin).\n\nA: Amen."
+      },
+      "psalms": {
+        "page": 239,
+        "label": "Psalms 96, 97, 98 (Marmītā 38)",
+        "isMusic": true,
+        "text": "C: Sing a new song to the Lord\nSing and praise His holy Name\nAll the earth shall sing to Him\nFor His great and mighty works.\n\nA: O Christ, our Lord and Saviour\nYour Coming is so blessed\nMake us worthy to praise You\nWith all angels, for ever."
+      },
+      "halleluia": {
+        "page": 244,
+        "label": "Annunciation Zūmārā (Ps 80:1-2)",
+        "isMusic": true,
+        "text": "A: Sing to the Lord: Halleluia,\nHalleluia, Halleluia.\n\nO Lord, Saviour, Come and save us\nYou are seated on Cherubim.\nLead Your people, shepherd your flock\nShine forth Your face and be revealed.\nShow Your power, give us Your life\nWe will be saved and be restored."
+      },
+      "karozuta": {
+        "page": 245,
+        "text": "D: Let us all stand with joy and zeal (Ordinary days: repentance and devotion) and pray 'Lord, have mercy on us.'\nA: Lord, have mercy on us.\n\nD: O Christ (Mšihā), the Saviour promised to the human race fallen by the sin of Adam, grant us forgiveness and redemption, we pray to You.\nA: Lord, have mercy on us.\n\nD: O Christ (Mšihā), You were awaited by the forefathers in hope. Enrich the holy Church with the gifts of Your grace, we pray to You.\nA: Lord, have mercy on us.\n\nD: Let us commend all of us and each one of us to the Father, to the Son, and to the Holy Spirit (Rūḥā d'Qudšā).\nA: O Lord our God, we commend ourselves to You."
+      },
+      "thanksgiving": {
+        "page": 250,
+        "text": "C: O Lord our God, in Your mercy, You have made us worthy to praise and worship You. You nourished us by giving the Body and Blood of Christ (Mšihā) and invited us to the Kingdom of Heaven. We thank You for this ineffable gift. The Lord of all, the Father, the Son, and the Holy Spirit, forever (Mārā d'kōl, Ābā, waBrā, u'Rūḥā d'Qudšā, l'almin).\n\nA: Amen. Bless us O Lord."
+      },
+      "hutama": {
+        "page": 250,
+        "label": "Annunciation Hūtāmā (p. 250)",
+        "isMusic": true,
+        "text": "C: Blessed be the Name of Lord\nO Lord, Saviour Jesus Christ\nHuman nature, You put on\nTo redeem us and this world.\n\nOn the day of salvation\nMay God's people be worthy\nTo receive Him joyfully\nOur Lord, Saviour Jesus Christ.\n\nMay you all be firmly sealed\nBy the living sign of Cross\nMay you all be protected\nNow always and forever.\n\nA: Amen."
+      }
+    },
+    "nativity": {
+      "name": "Season of Nativity (Yaldā)",
+      "page": 252,
+      "opening": {
+        "page": 252,
+        "text": "C: O Lord our God, we bless Your infinite mercy, for You so loved the world that You gave Your Beloved Son. We confess and adore Christ (Mšihā) who is fully human and fully divine, and who emptied himself by taking the form of a servant. Strengthen us to celebrate worthily these Holy Mysteries and to receive the sublime fruits of incarnation. The Lord of all, the Father, the Son, and the Holy Spirit, forever (Mārā d'kōl, Ābā, waBrā, u'Rūḥā d'Qudšā, l'almin).\n\nA: Amen."
+      },
+      "psalms": {
+        "page": 252,
+        "label": "Psalms 96, 97, 98 (Marmītā 38)",
+        "isMusic": true,
+        "audioVocal": "audio/seasonal/nativity_psalms_vocal.mp3",
+        "audioKaraoke": "audio/seasonal/nativity_psalms_karaoke.mp3",
+        "text": "C: For the righteous, light is shone\nAnd for those with upright lives,\nJoy and gladness fill their hearts\nRejoice always in the Lord.\n\nA: Blessed is Your holy birth\nO Christ, Saviour of the world;\nYou have made us all, worthy\nWith all angels, to praise You."
+      },
+      "halleluia": {
+        "page": 257,
+        "label": "Nativity Zūmārā (Mt 2:1-12)",
+        "isMusic": true,
+        "audioVocal": "audio/seasonal/nativity_zumara_vocal.mp3",
+        "audioKaraoke": "audio/seasonal/nativity_zumara_karaoke.mp3",
+        "text": "A: Sing to the Lord: Halleluia,\nHalleluia, Halleluia.\n\nThree kings saw the star in the east\nAnd come with gifts and the treasures.\nThey saw the Child, Saviour the King\nWith His mother at Bethlehem.\nWith a great joy, they offer Him\nGold and myrrh and frankincense."
+      },
+      "karozuta": {
+        "page": 257,
+        "text": "D: Let us all stand with joy and zeal meditating on Christ (Mšihā) who was born as man, and acclaim 'O God, we praise You.'\nA: O God, we praise You.\n\nD: O God, You guided the humble shepherds and the wise kings to the presence of the holy Child.\nA: O God, we praise You.\n\nD: O God, through the incarnation of Your Son, You gave us the model of humility and poverty, and blessed the whole world with peace and hope.\nA: O God, we praise You.\n\nD: Let us commend all of us and each one of us to the Father, to the Son, and to the Holy Spirit (Rūḥā d'Qudšā).\nA: Lord our God, we commend ourselves to You."
+      },
+      "thanksgiving": {
+        "page": 263,
+        "text": "C: O Lord our God, we thank Your boundless love that granted us Christ (Mšihā), the Redeemer of the world. May we who have received the Body and Blood of Christ become Your living witnesses. For this Your gift, we offer praise, honour, thanksgiving and adoration. The Lord of all, the Father, the Son, and the Holy Spirit, forever (Mārā d'kōl, Ābā, waBrā, u'Rūḥā d'Qudšā, l'almin).\n\nA: Amen. Bless us O Lord.\n\nC: O Lord Jesus, the image of the Father, we thank You for blessing us to see the Father in You and to live in the joy of the holy Nativity. We thank You for nourishing us with Your Body and Blood through the Holy Qurbānā. The Lord of all, forever.\n\nA: Amen."
+      },
+      "hutama": {
+        "page": 264,
+        "label": "Nativity Final Blessing (p. 264)",
+        "isMusic": true,
+        "audioVocal": "audio/seasonal/nativity_hutama_vocal.mp3",
+        "audioKaraoke": "audio/seasonal/nativity_hutama_karaoke.mp3",
+        "text": "C: Blessed be Christ, our Saviour\nThe great light of all nations\nYou dawned for those in darkness\nAnd who tread in death's shadow.\n\nAs the wise men sought and found\nGo and seek the Saviour, Christ\nMay you find Him in your life,\nAnd receive Him joyfully.\n\nMay the nations and peoples\nConfess Christ as their Saviour\nMay you all be blessed to bear\nWitness to Him by your deeds.\n\nMay you all be firmly sealed\nBy the living sign of Cross\nMay you all be protected\nNow always and forever.\n\nA: Amen."
+      }
+    },
+    "epiphany": {
+      "name": "Season of Epiphany (Denhā)",
+      "page": 265,
+      "opening": {
+        "page": 265,
+        "text": "C: O Lord our God, we praise You for sending Your Beloved Son into the world as the true light that enlightens all people. Strengthen us who are frail, to celebrate worthily these Divine Mysteries that our Lord and Saviour Jesus Christ (Išō Mšihā) has entrusted to us. The Lord of all, forever (Mārā d'kōl, l'almin).\n\nA: Amen."
+      },
+      "hutama": {
+        "page": 275,
+        "label": "Epiphany Hūtāmā (p. 275)",
+        "isMusic": true,
+        "text": "C: Blessed be God, our Father\nWho sent His Son, Jesus Christ,\nAnd Who revealed at Jordan\nMystery of Triune God.\n\nMay you all be firmly sealed\nBy the living sign of Cross\nMay you all be protected\nNow always and forever.\n\nA: Amen."
+      }
+    },
+    "great_fast": {
+      "name": "Great Fast (Ṣaumā Rambā)",
+      "page": 277,
+      "opening": {
+        "page": 277,
+        "text": "C: O Lord our God, we praise You for making us partakers in the salvific Mysteries of Your Beloved Son. We who have strayed away from you through sin, now come into Your presence with a repentant heart. Make us worthy to offer this sacrifice of atonement and thanksgiving with humility and purity of heart. The Lord of all, forever (Mārā d'kōl, l'almin).\n\nA: Amen."
+      },
+      "hutama": {
+        "page": 287,
+        "label": "Great Fast Hūtāmā (p. 287)",
+        "isMusic": true,
+        "text": "C: Blessed be Christ, our Saviour!\nIncarnated on the earth\nAnd who came to call sinners\nTo the path of repentance.\n\nMay you all be firmly sealed\nBy the living sign of Cross\nMay you all be protected\nNow always and forever.\n\nA: Amen."
+      }
+    },
+    "resurrection": {
+      "name": "Season of Resurrection (Qyamtā)",
+      "page": 289,
+      "opening": {
+        "page": 289,
+        "text": "C: O Lord our God, we thank You for granting joy and hope to the human race through the glorious Resurrection of Your Beloved Son. Strengthen us, O Lord, to offer this sacrifice of atonement that sanctifies us, who are sinners and to acclaim unceasingly the Resurrection of Your Son. The Lord of all, forever (Mārā d'kōl, l'almin).\n\nA: Amen."
+      },
+      "hutama": {
+        "page": 300,
+        "label": "Resurrection Hūtāmā (p. 300)",
+        "isMusic": true,
+        "text": "C: Blessed be Christ, in the Church!\nHe made joyful whole mankind\nThrough His glorious Resurrection\nHe freed us from death and sin.\n\nMay you all be firmly sealed\nBy the living sign of Cross\nMay you all be protected\nNow always and forever.\n\nA: Amen."
+      }
+    },
+    "apostles": {
+      "name": "Season of Apostles (Šlīḥē)",
+      "page": 302,
+      "opening": {
+        "page": 302,
+        "text": "C: O Lord our God, look upon us who are gathered in Your holy Name. We praise You for continuing the Mysteries of redemption of Your Beloved Son by the work of the Holy Spirit (Rūḥā d'Qudšā) through the holy Church. The Lord of all, the Father, the Son, and the Holy Spirit, forever.\n\nA: Amen."
+      }
+    },
+    "summer": {
+      "name": "Season of Summer (Qaiṭā)",
+      "page": 316,
+      "opening": {
+        "page": 316,
+        "text": "C: O Lord our God, look mercifully upon Your Church built upon the foundation of the apostles. Grant that we may grow in holiness and bring forth the fruits of virtues by living according to Your Word. The Lord of all, the Father, the Son, and the Holy Spirit, forever.\n\nA: Amen."
+      }
+    },
+    "elijah": {
+      "name": "Season of Elijah, Cross and Moses",
+      "page": 329,
+      "opening": {
+        "page": 329,
+        "text": "C: Our Lord and our God, we praise You, as we await the glorious coming of Christ (Mšihā). Bless us to seek refuge under the shadow of the Holy Cross (Ṣlīva) and to live our lives, having Heaven as our goal. The Lord of all, the Father, the Son, and the Holy Spirit, forever.\n\nA: Amen."
+      }
+    },
+    "dedication": {
+      "name": "Season of Dedication of the Church (Qūdāš ‘Ētā)",
+      "page": 342,
+      "opening": {
+        "page": 342,
+        "text": "C: O Lord our God, we praise You! You established the holy Church and adorned her with heavenly splendour. We thank your infinite mercy, for You grant salvation through the sacraments in the Church. The Lord of all, the Father, the Son, and the Holy Spirit, forever.\n\nA: Amen."
+      }
+    }
+  },
+  "feastsOfOurLord": {
+    "feast_epiphany": {
+      "name": "Feast of Epiphany (‘Ē‘da d’Denhā)",
+      "page": 359,
+      "qudasaOverride": "third"
+    },
+    "feast_ascension": {
+      "name": "Feast of Ascension (‘Ē‘da d’Sūlāqā)",
+      "page": 373
+    },
+    "feast_pentecost": {
+      "name": "Feast of Pentecost",
+      "page": 388
+    },
+    "feast_transfig": {
+      "name": "Transfiguration of the Lord (Aug 6)",
+      "page": 401
+    },
+    "feast_cross": {
+      "name": "Exaltation of the Holy Cross (Sep 14)",
+      "page": 415
+    }
+  },
+  "special": {
+    "three_days": {
+      "name": "Three Days Fast (Bā‘ūtā d’Ninwāyē)",
+      "page": 587,
+      "opening": {
+        "page": 587,
+        "text": "C: O most loving God, You await the return of us, who are sinners, strengthen us to partake worthily in the sacrifice of atonement that Your Only Son offered for us. The Lord of all, forever (Mārā d'kōl, l'almin).\n\nA: Amen."
+      }
+    },
+    "dead": {
+      "name": "Commemoration of the Dead",
+      "page": 599,
+      "opening": {
+        "page": 599,
+        "text": "C: O Lord our God, grant eternal life to all our brothers and sisters who departed from us through death. As we commemorate our brothers and sisters who slept in Christ, strengthen us who are frail, to celebrate with sanctity, these Divine Mysteries for the renewal and redemption of mankind. The Lord of all, the Father, the Son, and the Holy Spirit, forever.\n\nA: Amen."
+      }
+    }
+  },
+  "saintsIndex": {
+    "assumption": {
+      "name": "Assumption of the BVM (Aug 15)",
+      "page": 429
+    },
+    "bvm_common": {
+      "name": "Blessed Virgin Mary (Common)",
+      "page": 441
+    },
+    "st_joseph": {
+      "name": "Feast of Saint Joseph",
+      "page": 453
+    },
+    "st_john_baptist": {
+      "name": "Feast of Saint John the Baptist",
+      "page": 465
+    },
+    "st_thomas": {
+      "name": "Feast of Saint Thomas, Apostle (Jul 3)",
+      "page": 477
+    },
+    "sts_peter_paul": {
+      "name": "Feast of Sts. Peter and Paul",
+      "page": 490
+    },
+    "apostles_common": {
+      "name": "Feast of the Apostles (Common)",
+      "page": 502
+    },
+    "saints_common": {
+      "name": "Feast of the Saints (Common)",
+      "page": 514
+    },
+    "patron_saint": {
+      "name": "Feast of the Patron Saint",
+      "page": 526
+    },
+    "st_kuriakose": {
+      "name": "Feast of Saint Kuriakose Elias (Jan 3)",
+      "page": 540
+    },
+    "st_mariam_thresia": {
+      "name": "Feast of Saint Mariam Thresia (Jun 8)",
+      "page": 552
+    },
+    "st_alphonsa": {
+      "name": "Feast of Saint Alphonsa (Jul 28)",
+      "page": 564
+    },
+    "st_euphrasia": {
+      "name": "Feast of Saint Euphrasia (Aug 29)",
+      "page": 575
+    }
+  }
+}

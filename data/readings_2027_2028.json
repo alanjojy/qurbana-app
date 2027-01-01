@@ -1,0 +1,107 @@
+{
+  "meta": {
+    "title": "Syro-Malabar Lectionary Readings — 2027 / 2028",
+    "edition": "Compatible with English 2025 Taksa (Liturgy of the Word, Book p. 47–67)",
+    "notes": "Keyed by ISO date (YYYY-MM-DD). Each entry stores the season, week, Bible references, Lector/Deacon prompts, Assembly replies, and placeholder/backup text slots for all 4 readings (1st, 2nd, Epistle, and Gospel)."
+  },
+  "defaultPrompts": {
+    "reading1": {
+      "role": "D",
+      "prompt": "Brothers and sisters, be seated and listen attentively. A reading from the Book of {ref}. Bless me, O Lord (Bārek Mār).",
+      "blessing": "C: May God bless you."
+    },
+    "reading2": {
+      "role": "D",
+      "prompt": "Brothers and sisters, listen attentively. A reading from the Book of {ref}. Bless me, O Lord (Bārek Mār).",
+      "blessing": "C: May God bless you.",
+      "reply": "A: Praise be to the Lord our God."
+    },
+    "epistle": {
+      "role": "D",
+      "prompt": "Brothers and sisters, the letter written by the Apostle {ref}. Bless me, O Lord (Bārek Mār).",
+      "blessing": "C: May Christ (Mšihā) bless you.",
+      "reply": "A: Praise be to Christ (Mšihā) our Lord."
+    },
+    "gospel": {
+      "role": "D",
+      "prompt": "Let us stand attentively and listen to the holy Gospel.",
+      "greeting": "C: Peace be with you.\nA: With you and with your spirit.",
+      "announcement": "C: The holy Gospel of our Lord Jesus Christ (Išō Mšihā), proclaimed by {ref}.",
+      "reply": "A: Praise be to Christ (Mšihā) our Lord."
+    }
+  },
+  "dates": {
+    "2027-01-01": {
+      "season": "nativity",
+      "seasonLabel": "Season of Nativity (Yaldā)",
+      "week": "Week 1 (Friday — Feast of the Circumcision / New Year)",
+      "qudasa": "second",
+      "readings": {
+        "reading1": {
+          "ref": "Genesis 17:1–14",
+          "text": "[Plug full NRSV/NAB/Peshitta text for Genesis 17:1–14 here]"
+        },
+        "reading2": {
+          "ref": "Numbers 6:22–27",
+          "text": "[Plug full text for Numbers 6:22–27 here]"
+        },
+        "epistle": {
+          "ref": "Galatians 4:4–7",
+          "text": "[Plug full text for Galatians 4:4–7 here]"
+        },
+        "gospel": {
+          "ref": "Luke 2:21",
+          "text": "[Plug full text for Luke 2:21 here]"
+        }
+      }
+    },
+    "2027-01-06": {
+      "season": "feast_epiphany",
+      "seasonLabel": "Feast of Epiphany (‘Ē‘da d’Denhā)",
+      "week": "Feast Day",
+      "qudasa": "third",
+      "readings": {
+        "reading1": {
+          "ref": "Numbers 24:2–9, 15–17",
+          "text": "[Plug full text here]"
+        },
+        "reading2": {
+          "ref": "Isaiah 4:2–5; 11:1–5",
+          "text": "[Plug full text here]"
+        },
+        "epistle": {
+          "ref": "Titus 2:11–3:7",
+          "text": "[Plug full text here]"
+        },
+        "gospel": {
+          "ref": "Matthew 3:1–17",
+          "text": "[Plug full text here]"
+        }
+      }
+    },
+    "2027-03-28": {
+      "season": "resurrection",
+      "seasonLabel": "Season of Resurrection (Qyamtā)",
+      "week": "Easter Sunday",
+      "qudasa": "first",
+      "readings": {
+        "reading1": {
+          "ref": "Exodus 12:1–14",
+          "text": "[Plug full text here]"
+        },
+        "reading2": {
+          "ref": "Isaiah 60:1–7",
+          "text": "[Plug full text here]"
+        },
+        "epistle": {
+          "ref": "Romans 6:1–11",
+          "text": "[Plug full text here]"
+        },
+        "gospel": {
+          "ref": "Mark 16:1–8",
+          "text": "[Plug full text here]"
+        }
+      }
+    }
+  }
+}

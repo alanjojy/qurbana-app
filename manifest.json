@@ -1,0 +1,31 @@
+{
+  "name": "Syro-Malabar Holy Qurbana (English 2025 Taksa)",
+  "short_name": "Holy Qurbana",
+  "description": "Unified digital missal and choir companion for the Syro-Malabar Holy Qurbana (Rāzā, 3 Qūdāšē, 9 Seasons, Feasts, Fasts, and Commemoration of the Dead).",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#1a1d24",
+  "theme_color": "#1a1d24",
+  "lang": "en",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": [
+    "books",
+    "music",
+    "lifestyle"
+  ]
+}

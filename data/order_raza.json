@@ -1,0 +1,427 @@
+{
+  "meta": {
+    "title": "The Order of Rāzā (Most Solemn Form) — Syro-Malabar Holy Qurbana",
+    "edition": "English 2025 Taksa (Prot. No. 0333/2025, effective Sept 8, 2025)",
+    "pages": "1–164",
+    "notes": "Common Order of the Mass. Contains Introductory Rites, Psalmody, Liturgy of the Word, Preparation & Setting forth of Mysteries, Creed, Reconciliation & Fraction, Holy Communion, and Concluding Rites. Anaphora (Qūdāšā) texts live in data/qudashe.json."
+  },
+  "sections": [
+    {
+      "id": "cmd",
+      "title": "The Command of Christ (Puqdānkōn)",
+      "page": 1,
+      "posture": "Stand",
+      "rubric": "The Celebrant washes his hands, puts on the sacred vestments, and enters in procession with Archdeacon, Deacons, and ministers. At the Bēmā, facing the congregation (sanctuary veil closed).",
+      "variable": false,
+      "defaultOption": "hymnA",
+      "options": {
+        "hymnA": {
+          "label": "Common Hymn A",
+          "page": 1,
+          "isMusic": true,
+          "audioVocal": "audio/cmd_hymnA_vocal.mp3",
+          "audioKaraoke": "audio/cmd_hymnA_karaoke.mp3",
+          "text": "C: As our Lord commanded\nOn the feast of Passover\nLet us gather in His holy Name\nIn unity, let us offer this sacrifice.\n\nA: Let us be reconciled\nAnd prepare a new altar\nWith the love of Lord Jesus\nLet us offer this Qurbana."
+        },
+        "hymnB": {
+          "label": "Common Hymn B (Syriac Tune: Annapeṣahā)",
+          "page": 2,
+          "isMusic": true,
+          "audioVocal": "audio/cmd_hymnB_vocal.mp3",
+          "audioKaraoke": "audio/cmd_hymnB_karaoke.mp3",
+          "text": "C: On the feast of Passover\nAs our Lord commanded us\nLet us gather in His Name\nAnd begin this Qurbana.\n\nA: Let us all be reconciled\nIn the love of Jesus Christ\nAnd offer this Qurbana\nAs the Lord commanded us."
+        },
+        "prose": {
+          "label": "Prose",
+          "page": 2,
+          "isMusic": false,
+          "text": "C: Let us begin this Qurbana, in accordance with Your command.\n\nA: We offer this in accordance with the command of Christ (Mšihā)."
+        }
+      }
+    },
+    {
+      "id": "angels",
+      "title": "Angels Hymn (Glory to God in the Highest)",
+      "page": 3,
+      "posture": "Stand",
+      "rubric": "In the Solemn and Simple forms, 'Glory to God in the highest' may be recited only once.",
+      "variable": false,
+      "defaultOption": "hymnA",
+      "options": {
+        "hymnA": {
+          "label": "Common Hymn A",
+          "page": 3,
+          "isMusic": true,
+          "audioVocal": "audio/angels_hymnA_vocal.mp3",
+          "audioKaraoke": "audio/angels_hymnA_karaoke.mp3",
+          "text": "C: Glory to God in the highest. (3)\n\nA: Peace and hope to people on earth\nNow, always and forever. (3)"
+        },
+        "hymnB": {
+          "label": "Common Hymn B (Syriac Tune: Hallelūyā Atyunnariumaan)",
+          "page": 3,
+          "isMusic": true,
+          "audioVocal": "audio/angels_hymnB_vocal.mp3",
+          "audioKaraoke": "audio/angels_hymnB_karaoke.mp3",
+          "text": "C: Glory to God in the highest\nGlory to the Lord of all. (3)\n\nA: Peace and hope to people on earth\nNow, always and forever. (3)"
+        },
+        "prose": {
+          "label": "Prose",
+          "page": 3,
+          "isMusic": false,
+          "text": "C: Glory to God in the highest. (3)\n\nA: Peace and hope to people on earth forever. Amen."
+        }
+      }
+    },
+    {
+      "id": "our_father",
+      "title": "Our Father in Heaven",
+      "page": 3,
+      "posture": "Stand",
+      "rubric": "The Celebrant begins, and the congregation joins.",
+      "variable": false,
+      "defaultOption": "prose",
+      "options": {
+        "prose": {
+          "label": "Prose (Led by Priest)",
+          "page": 7,
+          "isMusic": false,
+          "text": "C: Our Father in Heaven, (Congregation joins)\nA: hallowed be Your Name. Your Kingdom come. Holy, Holy, You are Holy.\nOur Father in Heaven, Heaven and earth are full of Your glory. Angels and men sing out Your glory. Holy, Holy, You are Holy.\n\nOur Father, in Heaven, hallowed be Your Name. Your Kingdom come, Your Will be done, on earth as it is in Heaven.\nGive us this day our daily bread and forgive us our debts and trespasses, as we forgave those who trespassed against us. Do not let us fall into temptation, but deliver us from the evil one.\nFor Yours is the Kingdom, the power, and the glory forever, amen.\n\nC: Glory be to the Father, to the Son, and to the Holy Spirit (Rūḥā d'Qudšā).\nA: From eternity and forever, Amen.\n\nC: Our Father in Heaven, (Congregation joins)\nA: hallowed be Your Name. Your Kingdom come. Holy, Holy, You are Holy.\nOur Father in Heaven, Heaven and earth are full of Your glory. Angels and men sing out Your glory. Holy, Holy, You are Holy.\n\nD: Let us pray. Peace be with us."
+        },
+        "hymnA": {
+          "label": "Common Hymn A",
+          "page": 3,
+          "isMusic": true,
+          "audioVocal": "audio/our_father_hymnA_vocal.mp3",
+          "audioKaraoke": "audio/our_father_hymnA_karaoke.mp3",
+          "text": "C: Our Father in Heaven\nHallowed be Thy Name\nThy Kingdom come\nHoly, Thou art Holy.\n\nA: Our Father in Heaven\nHeaven and earth are full of Thy glory\nAngels and people sing out Thy glory\nHoly, Holy, Thou art Holy.\n\nOur Father in Heaven\nHallowed be Thy Name\nThy Kingdom come\nThy Will be done on earth\nAs it is in Heaven.\n\nGive us this day our daily bread\nAnd forgive us our trespasses\nAs we forgave those who trespassed against us\nAnd do not let us fall into temptation\nBut deliver us from the evil one.\n\nFor Thine is the Kingdom,\nThe power and the glory forever\nAmen, amen, amen.\n\nC: Glory be to the Father and Son,\nAnd to the Holy Spirit (Rūḥā d'Qudšā)\nFrom eternity and forever\nAmen, amen, forever.\n\nA: Our Father in Heaven\nHallowed be Thy Name\nThy Kingdom come\nHoly, Thou art Holy.\n\nOur Father in Heaven\nHeaven and earth are full of Thy glory\nAngels and people sing out Thy glory\nHoly, Holy, Thou art Holy."
+        }
+      }
+    },
+    {
+      "id": "opening",
+      "title": "Opening Prayer",
+      "page": 8,
+      "posture": "Stand",
+      "rubric": "Auto-selected from Propria when a Season, Feast, or Commemoration applies.",
+      "variable": true,
+      "defaultOption": "seasonal",
+      "options": {
+        "prose_sunday": {
+          "label": "Sundays & Ordinary Commemorative Feasts",
+          "page": 8,
+          "isMusic": false,
+          "text": "C: O Lord our God, strengthen us who firmly believe in Your Name and earnestly confess it. May we celebrate with holiness these Mysteries of atonement, which sanctify the body and soul. May we offer You priestly ministry with pure hearts and holy thoughts. May we always praise You for the salvation that You have mercifully granted us. The Lord of all, the Father, the Son, and the Holy Spirit, forever (Mārā d'kōl, Ābā, waBrā, u'Rūḥā d'Qudšā, l'almin).\n\nA: Amen."
+        },
+        "prose_feast": {
+          "label": "Feasts of Our Lord & Important Feasts",
+          "page": 9,
+          "isMusic": false,
+          "text": "C: O Lord our God, Your Beloved Son has granted us in His mercy the Divine Mysteries for the renewal and redemption of the human race. Strengthen us who are frail to celebrate these Divine Mysteries. The Lord of all, forever (Mārā d'kōl, l'almin).\n\nA: Amen."
+        },
+        "prose_ordinary": {
+          "label": "Ordinary Days",
+          "page": 9,
+          "isMusic": false,
+          "text": "C: O Lord our God, may there be praise, honour, thanksgiving and worship in Heaven and on earth to the adorable Name of Your most glorious Trinity. The Lord of all, the Father, the Son, and the Holy Spirit, forever (Mārā d'kōl, Ābā, waBrā, u'Rūḥā d'Qudšā, l'almin).\n\nA: Amen."
+        }
+      }
+    },
+    {
+      "id": "psalms",
+      "title": "Psalmody (Marmītā)",
+      "page": 10,
+      "posture": "Stand",
+      "rubric": "The Celebrant starts the Marmītā; it is continued alternately in two groups. In the Simple Form it may be shortened to a few verses.",
+      "variable": true,
+      "defaultOption": "hymnA",
+      "options": {
+        "hymnA": {
+          "label": "Common Hymn A (Psalms 144, 145, 146 & 35)",
+          "page": 10,
+          "isMusic": true,
+          "audioVocal": "audio/psalms_144_hymnA_vocal.mp3",
+          "audioKaraoke": "audio/psalms_144_hymnA_karaoke.mp3",
+          "text": "C: I will extol You, my God, and my King\nI will bless Your Name forever.\n\nA: Every day I will bless You Lord\nI will praise Your Name forever.\nGreat is the Lord and worthy of high praise\nGod's grandeur is beyond understanding.\n\nC: Praise the Lord, O my soul,\nPraise Him all throughout life.\n\nA: I will sing praise to my God\nAll the days that I am alive.\nPut not your trust in princes\nNor in a son of man\nThey are unable to give salvation.\n\nC: It is good and joyous to acclaim God\nPraise is fitting for Him.\n\nA: The Lord builds up Jerusalem\nHe gathers the scattered people of Israel.\n\nHe heals the broken hearted\nAnd binds up their sorrows.\nHe determined the number of stars\nAnd gave names to all of them.\n\nThe Lord delights in His faithful\nAnd those who wait upon His grace.\n\nI will acclaim You, in great assemblies\nAnd amidst the people, I will sing in praise.\n\nGlory be to the Father, Son and Holy Spirit.\nFrom eternity and forever, amen.\n\nD: Halleluia, Halleluia, Halleluia."
+        },
+        "hymnB": {
+          "label": "Common Hymn B (Syriac Tune: Karthāve mama rājāve)",
+          "page": 15,
+          "isMusic": true,
+          "audioVocal": "audio/psalms_144_hymnB_vocal.mp3",
+          "audioKaraoke": "audio/psalms_144_hymnB_karaoke.mp3",
+          "text": "C: I will extol, O my Lord\nI will bless Your holy Name\nI will extol, O my King\nI will acclaim forever.\n\nA: I will bless You every day\nAnd praise Your Name forever\nGeneration to generation\nWill make known Your mighty deeds."
+        }
+      }
+    },
+    {
+      "id": "onita_qanke",
+      "title": "Anthem of the Sanctuary (‘Onītā d’Qankē)",
+      "page": 33,
+      "posture": "Stand",
+      "rubric": "The Celebrant recites the prayer before the Anthem. The first Deacon gives the Cross (Ṣlīva) to the Celebrant, who kisses it and extends it to be kissed while the hymn is sung.",
+      "variable": true,
+      "defaultOption": "hymnA",
+      "options": {
+        "hymnA": {
+          "label": "Common Hymn A (Cross is the source...)",
+          "page": 35,
+          "isMusic": true,
+          "audioVocal": "audio/onita_qanke_hymnA_vocal.mp3",
+          "audioKaraoke": "audio/onita_qanke_hymnA_karaoke.mp3",
+          "text": "D: Let us pray, peace be with us.\n\nC: O Lord most high, we, Your chosen people, adore and praise You before the awe-inspiring throne, that overflows with love. The Lord of all, the Father, the Son, and the Holy Spirit, forever (Mārā d'kōl, Ābā, waBrā, u'Rūḥā d'Qudšā, l'almin).\nA: Amen.\n\nCh: In Him, Lord of all, our hearts rejoice, always and forever.\n\nA: Cross is the source for us,\nforever, of God's blessings;\nThrough the Cross of our Lord,\nour mortal being, is set free.\nMay Cross be a fortress,\nand the strength, for us always;\nThrough the Cross we conquer,\nthe wicked and all his snares.\n\nCh: Glory and praise to Father and to the Son, and to the Holy Spirit.\n\nA: O Christ, our Lord Saviour,\nsanctify Your holy Church,\nMay Your mercy abide,\nin the Church, the house of God,\nMay the altar be set,\nin the Church, for offering,\nOf Your Body and Blood,\nfor ever, for celebrating solemnly."
+        }
+      }
+    },
+    {
+      "id": "lakumara",
+      "title": "Prayer & Hymn of Resurrection (Lākumārā)",
+      "page": 39,
+      "posture": "Stand",
+      "rubric": "The Celebrant puts frankincense three times in the censer. The sanctuary veil is drawn open. The Deacon incenses the altar and congregation. Bell may be rung.",
+      "variable": false,
+      "defaultOption": "hymnA",
+      "options": {
+        "hymnA": {
+          "label": "Common Hymn A (Full with Repetitions)",
+          "page": 40,
+          "isMusic": true,
+          "audioVocal": "audio/lakumara_hymnA_vocal.mp3",
+          "audioKaraoke": "audio/lakumara_hymnA_karaoke.mp3",
+          "text": "C: O Lord our God, when the sweet fragrance of Your love wafts over us and our souls are enlightened with the knowledge of Your truth, may we be found worthy to receive Your Beloved Son who manifests from Heaven. The Lord of all, forever (Mārā d'kōl, l'almin).\nA: Amen.\n\nA: Lord of all, we bow and praise You\nJesus Christ, we glorify You.\nFor You give us glorious Resurrection\nAnd You are the One who saves our souls.\n\nC&D: O Lord most high, it is good to thank You\nAnd to sing praises to Your Name.\n\nC&D: Lord of all, we bow and praise You\nJesus Christ, we glorify You.\nFor You give us glorious Resurrection\nAnd You are the One who saves our souls.\n\nA: Glory be to the Father, and to the Son,\nand to the Holy Spirit.\nFrom eternity and forever, amen.\n\nA: Lord of all, we bow and praise You\nJesus Christ, we glorify You.\nFor You give us glorious Resurrection\nAnd You are the One who saves our souls.\n\nD: Let us pray. Peace be with us.\n\nC: My Lord, You are truly the One who raises our bodies. You are the saviour of our souls and the constant preserver of our lives. We are always bound to offer You thanks, praise and worship. The Lord of all, forever (Mārā d'kōl, l'almin).\nA: Amen."
+        },
+        "hymnB": {
+          "label": "Common Hymn B (Syriac Tune: Sarvādhipanām)",
+          "page": 41,
+          "isMusic": true,
+          "audioVocal": "audio/lakumara_hymnB_vocal.mp3",
+          "audioKaraoke": "audio/lakumara_hymnB_karaoke.mp3",
+          "text": "O Lord of all, we praise You!\nO Jesus Christ, we bless You!\nFor You, the One who raises\nOur bodies and saves our souls."
+        }
+      }
+    },
+    {
+      "id": "trisagion",
+      "title": "Trisagion (Holy Lord of All)",
+      "page": 44,
+      "posture": "Stand",
+      "rubric": "May be chanted or sung twice in the Solemn Form and once in the Simple Form.",
+      "variable": false,
+      "defaultOption": "hymnA",
+      "options": {
+        "hymnA": {
+          "label": "Common Hymn A (Full with Repetitions)",
+          "page": 44,
+          "isMusic": true,
+          "audioVocal": "audio/trisagion_hymnA_vocal.mp3",
+          "audioKaraoke": "audio/trisagion_hymnA_karaoke.mp3",
+          "text": "D: Lift up your voices and sing aloud\nLet us all sing His praise\nBless the Lord\nBless the living God.\n\nA: Holy Lord of all\nHoly Mighty One\nHoly Immortal One\nHave mercy on us.\n\nC&D: Glory be to the Father, and to the Son\nand to the Holy Spirit.\n\nC&D: Holy Lord of all\nHoly Mighty One\nHoly Immortal One\nHave mercy on us.\n\nA: From eternity and forever. Amen.\n\nA: Holy Lord of all\nHoly Mighty One\nHoly Immortal One\nHave mercy on us.\n\nD: Let us pray. Peace be with us.\n\nC: O Lord, Holy, Glorious, Mighty and Immortal, who dwells and delights in the holy ones, we beseech You. Look upon us, bless us, and show us Your mercy, at all times, in accordance with Your nature. The Lord of all, the Father, the Son, and the Holy Spirit, forever (Mārā d'kōl, Ābā, waBrā, u'Rūḥā d'Qudšā, l'almin).\nA: Amen."
+        },
+        "hymnB": {
+          "label": "Common Hymn B (Syriac Tune: Śabdamuyarthi)",
+          "page": 44,
+          "isMusic": true,
+          "audioVocal": "audio/trisagion_hymnB_vocal.mp3",
+          "audioKaraoke": "audio/trisagion_hymnB_karaoke.mp3",
+          "text": "D: O, you, brothers and sisters,\nRaise your voices all of you\nAnd glorify living God\nThe God who is Lord of all.\n\nA: O God, You are Holy One\nThe Holy and Mighty One\nThe Holy Immortal One\nHave mercy, upon us all."
+        }
+      }
+    },
+    {
+      "id": "readings_prompts",
+      "title": "Liturgy of the Word — Readings Prompts",
+      "page": 47,
+      "posture": "Sit (Stand for Gospel)",
+      "rubric": "Full daily/Sunday Bible texts live in data/readings_2027_2028.json.",
+      "variable": true,
+      "defaultOption": "prose",
+      "options": {
+        "prose": {
+          "label": "Standard Prompts (Readings 1–4)",
+          "page": 47,
+          "isMusic": false,
+          "text": "First Reading (Old Testament):\nD: Brothers and sisters, be seated and listen attentively. A reading from the Book of ... Bless me, O Lord (Bārek Mār).\nC: May God bless you.\n\nSecond Reading (Old Testament / Prophets):\nD: Brothers and sisters, listen attentively. A reading from the Book of ... Bless me, O Lord (Bārek Mār).\nC: May God bless you.\nA: Praise be to the Lord our God.\n\nThird Reading (Epistle):\nD: Brothers and sisters, the letter written by the Apostle ... Bless me, O Lord (Bārek Mār).\nC: May Christ (Mšihā) bless you.\nA: Praise be to Christ (Mšihā) our Lord.\n\nFourth Reading (Holy Gospel):\nD: Let us stand attentively and listen to the holy Gospel.\nC: Peace be with you.\nA: With you and with your spirit.\nC: The holy Gospel of our Lord Jesus Christ (Išō Mšihā), proclaimed by Saint Matthew / Mark / Luke / John.\nA: Praise be to Christ (Mšihā) our Lord."
+        }
+      }
+    },
+    {
+      "id": "suraya",
+      "title": "Hymn of Praise (Šūrāyā)",
+      "page": 48,
+      "posture": "Stand",
+      "rubric": "In the Solemn Form, omitted if there are only two readings.",
+      "variable": true,
+      "defaultOption": "hymnA",
+      "options": {
+        "hymnA": {
+          "label": "Common Hymn A",
+          "page": 48,
+          "isMusic": true,
+          "audioVocal": "audio/suraya_hymnA_vocal.mp3",
+          "audioKaraoke": "audio/suraya_hymnA_karaoke.mp3",
+          "text": "C: The heavens proclaim the glory of God.\nWith the hymns of Holy Spirit\nAnd the hymns of Halleluia\nLet us commemorate, the feast of (...)\nLet us now celebrate on this altar.\n\nD: The firmament declares the work of His hands.\nA: With the hymns of Holy Spirit...\n\nC: Glory be to the Father, and to the Son, and to the Holy Spirit.\nA: With the hymns of Holy Spirit...\n\nD: From eternity and forever.\nA: With the hymns of Holy Spirit...\n\nD: Halleluia, Halleluia, Halleluia. Let us pray, peace be with us."
+        }
+      }
+    },
+    {
+      "id": "zumara",
+      "title": "Hymn of Halleluia (Zūmārā)",
+      "page": 64,
+      "posture": "Stand",
+      "rubric": "Gospel procession takes place during the Zūmārā. Bell may be rung.",
+      "variable": true,
+      "defaultOption": "hymnA",
+      "options": {
+        "hymnA": {
+          "label": "Common Hymn A (Ps 45:1)",
+          "page": 64,
+          "isMusic": true,
+          "audioVocal": "audio/zumara_hymnA_vocal.mp3",
+          "audioKaraoke": "audio/zumara_hymnA_karaoke.mp3",
+          "text": "A: Halleluia, sing Halleluia\nHalleluia, Halleluia.\n\nMy heart is stirred by a noble theme\nAs I sing my ode to the king\nMy tongue is the pen of a nimble scribe.\n\nGlory be to the Father, and to the Son,\nAnd to the Holy Spirit\nAs it was in the beginning\nLet it be forever, amen.\n\nHalleluia, sing Halleluia\nHalleluia, Halleluia."
+        }
+      }
+    },
+    {
+      "id": "karozuta",
+      "title": "Proclamatory Prayer (Kārōzūtā)",
+      "page": 68,
+      "posture": "Stand",
+      "rubric": "The sanctuary veil is closed while the gifts of bread and wine are prepared at the Bēt Gazē.",
+      "variable": true,
+      "defaultOption": "seasonal",
+      "options": {
+        "prose": {
+          "label": "Common Kārōzūtā",
+          "page": 68,
+          "isMusic": false,
+          "text": "D: Let us all stand with repentance and attention (on Sundays and Feast days: joy and zeal) and pray 'Lord, have mercy on us.'\nA: Lord, have mercy on us.\n\nD: God the Father of mercies and the giver of all consolation, we pray to You.\nA: Lord, have mercy on us.\n\nD: Our Saviour, guardian, and the provider of all things, we pray to You.\nA: Lord, have mercy on us.\n\nD: For peace, unity, and stability in the whole world and in all the Churches, we pray to You.\nA: Lord, have mercy on us.\n\nD: Christ (Mšihā), our Lord, save us all by Your grace and increase in us Your peace and tranquillity, we pray to You.\nA: Lord, have mercy on us.\n\nD: Let us commend all of us and each one of us to the Father, to the Son, and to the Holy Spirit (Rūḥā d'Qudšā).\nA: O Lord our God, we commend ourselves to You."
+        }
+      }
+    },
+    {
+      "id": "imposition",
+      "title": "Prayer After Kārōzūtā & Imposition of Hands",
+      "page": 73,
+      "posture": "Bow",
+      "rubric": "Sanctuary veil is drawn open. All bow their heads for the imposition of hands.",
+      "variable": false,
+      "defaultOption": "prose",
+      "options": {
+        "prose": {
+          "label": "Prose",
+          "page": 73,
+          "isMusic": false,
+          "text": "C: O Lord, mighty God, we humbly implore You. Fill us with Your grace. Pour forth Your gifts through our hands. The Lord of all, the Father, the Son and the Holy Spirit, forever.\nA: Amen.\n\nD: Bless us, O Lord. Brothers and sisters, bow your heads for the imposition of hands and receive the blessing.\n\nC: O most merciful God, bless us. May we all together properly please You throughout our lives by the works of justice that reconcile us with You. The Lord of all, the Father, the Son and the Holy Spirit, forever.\nA: Amen."
+        }
+      }
+    },
+    {
+      "id": "onita_raze",
+      "title": "Anthem of the Mysteries I & II (‘Onītā d’Rāzē)",
+      "page": 83,
+      "posture": "Stand",
+      "rubric": "Gifts are transferred and set upon the altar, covered with the Chalice Veil (Šošepā).",
+      "variable": true,
+      "defaultOption": "hymnA",
+      "options": {
+        "hymnA": {
+          "label": "Common Hymn A",
+          "page": 83,
+          "isMusic": true,
+          "audioVocal": "audio/onita_raze_hymnA_vocal.mp3",
+          "audioKaraoke": "audio/onita_raze_hymnA_karaoke.mp3",
+          "text": "Ch: In the Lord, I put my firm trust.\n\nA: Here is our Lord's precious Body and Blood\nWith love and respect\nLet us gather by this altar\nLet us all join with the heavenly choir\nand sing,\nGod is Holy, Holy, Holy forever.\n\nCh: The poor shall eat and be satisfied.\nA: Here is our Lord's precious Body...\n\nC: Glory be to the Father, to the Son, and to the Holy Spirit (Rūḥā d'Qudšā).\nLet the memory of blessed Virgin Mary, the Mother of God, and Saint Joseph the Just be at the holy altar.\n\nA: From eternity and forever, Amen.\nApostles and friends of the Only Begotten Son of God, pray for peace in the world."
+        }
+      }
+    },
+    {
+      "id": "creed",
+      "title": "The Creed",
+      "page": 91,
+      "posture": "Stand",
+      "rubric": "The Celebrant stands upright with hands extended. '/' marks breathing pauses.",
+      "variable": false,
+      "defaultOption": "prose",
+      "options": {
+        "prose": {
+          "label": "Prose (with / pauses)",
+          "page": 95,
+          "isMusic": false,
+          "text": "C: We believe in One God, the Father Almighty, (Congregation joins)\n\nA: Creator of all things, / visible and invisible. /\nWe believe in one Lord Jesus Christ (Išō Mšihā), / the Only Begotten Son of God, / the First-born of all creatures, / born of the Father before all ages, / and not made, / true God from true God, / consubstantial with the Father. /\nThrough Him the worlds were formed / and all things were created. /\nFor the sake of us men / and for our salvation, / He came down from Heaven / and was incarnate by the Holy Spirit (Rūḥā d'Qudšā). /\nHe was conceived and born of the Virgin Mary / and became man. /\nHe suffered and was crucified / in the days of Pontius Pilate. / He died and was buried / and on the third day He rose again / as it is written. /\nHe ascended into Heaven / and sits at the right hand of His Father. / He will come again / to judge the dead and the living. /\nWe believe in the one Holy Spirit (Rūḥā d'Qudšā), / the Spirit of truth and the giver of life, / who proceeds from the Father and the Son. /\nWe believe in the One, Holy, Apostolic and Catholic Church. /\nWe confess one Baptism / for the remission of sins, / the Resurrection of the body, / and life everlasting. Amen."
+        }
+      }
+    },
+    {
+      "id": "communion_rite",
+      "title": "Rites of Reconciliation, Fraction & Holy Communion",
+      "page": 120,
+      "posture": "Stand / Sit (Ps 51)",
+      "rubric": "Immediately follows the chosen Qūdāšā (Anaphora). Includes Penitential Psalms, Elevation, Penitential Litany, Lord's Prayer, and Anthem of Communion I ('Onītā d'Bēmā).",
+      "variable": true,
+      "defaultOption": "prose",
+      "options": {
+        "prose": {
+          "label": "Common Order (p. 120–143)",
+          "page": 138,
+          "isMusic": false,
+          "text": "C: Peace † be with you.\nA: With you and with your spirit.\n\nC: The Holy Qurbana is for the holy people.\nA: The One Father is Holy. The One Son is Holy. The One Spirit is Holy. Glory be to the Father, and to the Son, and to the Holy Spirit (Rūḥā d'Qudšā), forever. Amen.\n\nD: Glorify the living God.\n\nA: Let there be praise to Him in the Church. Let His compassion and mercy be upon us in every moment and at all times.\n\nC: May the 'gracious gift' of our Lord Jesus Christ (Išō Mšihā) who enlivens us, be made perfect in all of us through His mercy.\nA: Always and forever. Amen.\n\nD: Brothers and sisters, the holy Church invites you to receive the Body and Blood of the Son of God with faith in the Kingdom of Heaven."
+        }
+      }
+    },
+    {
+      "id": "maran_iso",
+      "title": "Hymn of Praise (Tešbohtā) — Mārān Išō",
+      "page": 649,
+      "posture": "Stand",
+      "rubric": "On Sundays and Days of Commemoration (Appendix I, p. 649–651).",
+      "variable": false,
+      "defaultOption": "hymnA",
+      "options": {
+        "hymnA": {
+          "label": "Mārān Išō (p. 649–651)",
+          "page": 649,
+          "isMusic": true,
+          "audioVocal": "audio/maran_iso_vocal.mp3",
+          "audioKaraoke": "audio/maran_iso_karaoke.mp3",
+          "text": "Mārān Išō\nOur King Mšihā\nAdorable\nAnd praise worthy.\n\nBy your passion\nYou have triumphed\nOver death's curse\nThat came through sin.\n\nIn Your Kingdom\nThat is Heaven\nGive us new life\nEverlasting.\n\nO Son of God,\nAs You promised\nBanish from us\nWhat is evil.\n\nAs You bless us\nMay Your peace come\nAnd flourish here\nIn this our land.\n\nMay we find life\nIn Your presence\nWhen You will come\nOn the last day.\n\nMay we receive\nYou with honour\nSing Ošānā\nPraise Your high Name.\n\nYou showed mercy\nTo us, mankind\nYour love has dawned\nOn us mortals.\n\nIn Your mercy\nYou wiped away\nAll the dark stains\nCaused by our sin.\n\nGlory to Your\nMost holy Name\nFor all blessings\nYou have showered.\n\nMay You be blessed\nO merciful\nAs You pardon\nAll us debtors.\n\nO most Divine\nYour grace makes us\nWorthy to thank\nAnd praise again.\n\nWe worship You\nPraise and adore\nYour great glory\nAlmin, amen."
+        }
+      }
+    },
+    {
+      "id": "thanksgiving",
+      "title": "Thanksgiving of Deacon & Celebrant",
+      "page": 150,
+      "posture": "Stand",
+      "rubric": "Auto-selected from Propria when a Season, Feast, or Commemoration applies.",
+      "variable": true,
+      "defaultOption": "seasonal",
+      "options": {
+        "prose": {
+          "label": "Sundays & Feast Days Thanksgiving",
+          "page": 150,
+          "isMusic": false,
+          "text": "D: By the grace of the Holy Spirit (Rūḥā d'Qudšā), we have been made worthy to approach and participate in these praiseworthy, holy, life-giving, and divine Mysteries. Let us all glorify God, the giver of these Mysteries.\nA: O Lord, we praise You for this ineffable gift.\n\nD: Let us pray. Peace be with us.\n\nC: O God our Lord, it is right and just to offer Your glorious Name praise, worship, and thanksgiving at every moment and in all seasons. The Lord of all, the Father, the Son, and the Holy Spirit, forever (Mārā d'kōl, Ābā, waBrā, u'Rūḥā d'Qudšā, l'almin).\nA: Amen. Bless us O Lord."
+        }
+      }
+    },
+    {
+      "id": "hutama",
+      "title": "Final Blessing (Hūtāmā)",
+      "page": 154,
+      "posture": "Stand",
+      "rubric": "The Celebrant gives the Final Blessing making the Sign of the Cross over the congregation.",
+      "variable": true,
+      "defaultOption": "seasonal",
+      "options": {
+        "hymnA": {
+          "label": "Sundays & Feast Days Hūtāmā (p. 154)",
+          "page": 154,
+          "isMusic": true,
+          "audioVocal": "audio/hutama_common_vocal.mp3",
+          "audioKaraoke": "audio/hutama_common_karaoke.mp3",
+          "text": "C: Through Christ Jesus, You blessed us,\nWith Your heavenly gifts, O God,\nHe invited us to share,\nKingdom and His glorious life.\nA: Amen.\n\nC: Jesus called us to His bliss,\nWhich will never pass nor end;\nThis He promised in His words,\nTo His gathered disciples.\nA: Amen.\n\nC: \"Amen, Amen,\" Jesus said,\n\"One who eats My Body\nDrinks My blood, remains in Me\nAnd I shall remain in him.\"\nA: Amen.\n\nC: I shall raise him at the end\nHe will never be condemned\nHe will pass from death to life\nAnd enjoy eternal bliss.\nA: Amen.\n\nC: May He bless our gathering\nAnd preserve His people here\nBring to glory those who shared\nHis life-giving Mystery.\nA: Amen.\n\nC: May you all be marked by Christ\nWith His sign of life, ✝ the Cross\nAnd be saved from the evil one\nBoth now and for evermore.\nA: Amen."
+        }
+      }
+    }
+  ]
+}
