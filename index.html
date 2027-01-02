@@ -448,6 +448,30 @@
     }
     .track-title { font-size: 13px; font-weight: 700; display: block; }
     .track-sub { font-size: 11px; color: var(--text-muted); }
+    .timeline-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+      margin-top: 4px;
+    }
+    .timeline-row input[type="range"] {
+      flex: 1;
+      accent-color: var(--accent);
+      height: 5px;
+      cursor: pointer;
+    }
+    .time-label {
+      font-size: 11px;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+      min-width: 36px;
+      text-align: center;
+    }
+    .play-btn.playing {
+      background: var(--rubric);
+      color: #fff;
+    }
 
     @media print {
       .topbar, .tabs, .status-banner, .audio-deck, .toolbar-inline, .play-btn, .modal-backdrop {
@@ -625,17 +649,25 @@
   <!-- Bottom Audio Player — Defaults to KARAOKE -->
   <footer class="audio-deck">
     <div class="audio-inner">
-      <div>
+      <div style="flex:1 1 220px;">
         <span class="track-title" id="playerTitle">No track selected</span>
         <span class="track-sub" id="playerMeta">Default mode: Karaoke · Tap ▶ Play on any hymn</span>
       </div>
       <div class="controls-row">
+        <button class="icon-btn" onclick="seekRelative(-10)" title="Back 10 seconds">⏪ 10s</button>
         <button class="icon-btn" id="playPauseBtn" onclick="togglePlay()">▶ Play</button>
+        <button class="icon-btn" onclick="stopTrack()" title="Stop">⏹ Stop</button>
+        <button class="icon-btn" onclick="seekRelative(10)" title="Forward 10 seconds">10s ⏩</button>
         <button class="icon-btn" id="loopBtn" onclick="toggleLoop()">🔁 Loop: Off</button>
         <div class="seg-toggle">
           <button id="karaokeBtn" class="active" onclick="setTrackMode('karaoke')">Karaoke</button>
           <button id="vocalBtn" onclick="setTrackMode('vocal')">Full Vocal</button>
         </div>
+      </div>
+      <div class="timeline-row">
+        <span class="time-label" id="currentTimeLabel">0:00</span>
+        <input type="range" id="seekBar" min="0" max="100" value="0" step="0.1" oninput="seekToPercent(this.value)" />
+        <span class="time-label" id="durationLabel">0:00</span>
       </div>
     </div>
   </footer>
@@ -742,19 +774,25 @@
     // Extra audio mapping for sections/cycles inside Qūdāšā & Rāzā that previously lacked play buttons
     const CYCLE_AUDIO_MAP = {
       'Second G\'hāntā Cycle & Sanctus': {
+        id: 'cycle_sanctus',
         label: 'Sanctus (Holy, Holy, Holy)',
         vocal: './audio/sanctus_hymnA_vocal.mp3',
-        karaoke: './audio/sanctus_hymnA_karaoke.mp3'
+        karaoke: './audio/sanctus_hymnA_karaoke.mp3',
+        hymnText: `C: Praising You with a loud voice unceasingly, they proclaim in:\n\nA: Holy, Holy, Holy,\nLord, God of hosts!\nHeaven and earth are filled\nWith Your glory and majesty!\nHosanna in the highest!\nBlessed is He who comes\nIn the Name of the Lord!\nHosanna in the highest!`
       },
       'Dialogue Prayer': {
+        id: 'cycle_dialogue',
         label: 'Grace of our Lord (Pauline Blessing)',
         vocal: './audio/grace_of_lord_vocal.mp3',
-        karaoke: './audio/grace_of_lord_karaoke.mp3'
+        karaoke: './audio/grace_of_lord_karaoke.mp3',
+        hymnText: `C: The grace of our Lord Jesus Christ,\nThe love of God the Father,\nAnd the fellowship of the Holy Spirit,\nBe with us all, now and forever.\n\nA: Amen.`
       },
       'Dialogue Prayer & Second G\'hāntā Cycle': {
+        id: 'cycle_dialogue2',
         label: 'Grace of our Lord (Pauline Blessing)',
         vocal: './audio/grace_of_lord_vocal.mp3',
-        karaoke: './audio/grace_of_lord_karaoke.mp3'
+        karaoke: './audio/grace_of_lord_karaoke.mp3',
+        hymnText: `C: The grace of our Lord Jesus Christ,\nThe love of God the Father,\nAnd the fellowship of the Holy Spirit,\nBe with us all, now and forever.\n\nA: Amen.`
       }
     };
 
@@ -875,20 +913,20 @@
         // Add alternate Final Blessing (Hūtāmā) options
         if (sec.id === 'hutama') {
           mergedOptions.alt_lord_accept = {
-            label: 'Alternate: Lord, Accept Our Sacrifice (Choir)',
-            page: 'Alt',
+            label: 'Alternate: Lord, Accept Our Sacrifice (p. 160)',
+            page: 160,
             isMusic: true,
             audioVocal: './audio/hutama_lord_accept_vocal.mp3',
             audioKaraoke: './audio/hutama_lord_accept_karaoke.mp3',
-            text: `C: Lord, accept our sacrifice\nAnd bless Your people gathered here.\nA: Amen.`
+            text: `C: Lord, accept our sacrifice\nAnd bless Your people gathered here.\n(Full printed hymn on Book p. 160)\nA: Amen.`
           };
           mergedOptions.alt_may_christ = {
-            label: 'Alternate: May Christ Jesus Bless Us (Choir)',
-            page: 'Alt',
+            label: 'Alternate: May Christ Jesus (Not in Book — Choir Audio)',
+            page: 'Choir',
             isMusic: true,
             audioVocal: './audio/hutama_may_christ_vocal.mp3',
             audioKaraoke: './audio/hutama_may_christ_karaoke.mp3',
-            text: `C: May Christ Jesus bless us all\nAnd keep us in His peace forever.\nA: Amen.`
+            text: `(Lyrics not found in the 2025 English Taksa PDF — use the Play button if choir audio is uploaded.)`
           };
         }
 
@@ -991,20 +1029,29 @@
             </div>
             ${qObj.cycles.map(c => {
               const audioMeta = CYCLE_AUDIO_MAP[c.title];
+              const cid = audioMeta ? audioMeta.id : '';
               const playBtnHtml = audioMeta
-                ? `<button class="play-btn" data-vocal="${audioMeta.vocal}" data-karaoke="${audioMeta.karaoke}" onclick="loadTrack('${audioMeta.label.replace(/'/g, "\\'")}', 'Qūdāšā Hymn', '${audioMeta.vocal}', '${audioMeta.karaoke}')">▶ Play</button>`
+                ? `<button class="play-btn" data-vocal="${audioMeta.vocal}" data-karaoke="${audioMeta.karaoke}" onclick="loadTrack('${audioMeta.label.replace(/'/g, "\\'")}', 'Qūdāšā Hymn', '${audioMeta.vocal}', '${audioMeta.karaoke}', this)">▶ Play</button>`
+                : '';
+              const modeSelectHtml = audioMeta
+                ? `<select id="csel_${cid}" onchange="toggleCycleMode('${cid}')" style="background:var(--surface-alt);color:var(--text);border:1px solid var(--border);border-radius:6px;padding:3px 7px;font-size:11.5px;font-weight:600;">
+                     <option value="prose">Prose</option>
+                     <option value="hymn">Hymn A</option>
+                   </select>`
                 : '';
               return `
                 <div style="margin-top:14px;padding-top:10px;border-top:1px solid var(--border);">
                   <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;">
                     <strong style="color:var(--accent);">${c.title}</strong>
-                    <div style="display:flex;align-items:center;gap:6px;">
+                    <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;">
+                      ${modeSelectHtml}
                       ${playBtnHtml}
                       <span class="page-badge">p. ${c.page}</span>
                     </div>
                   </div>
                   ${c.rubric ? `<div class="rubric">${c.rubric}</div>` : ''}
-                  <div class="prose-text">${formatLiturgicalText(c.text)}</div>
+                  <div id="cprose_${cid}" class="prose-text">${formatLiturgicalText(c.text)}</div>
+                  ${audioMeta ? `<div id="chymn_${cid}" class="hymn-lines" style="display:none;">${formatLiturgicalText(audioMeta.hymnText)}</div>` : ''}
                 </div>
               `;
             }).join('')}
@@ -1061,10 +1108,72 @@
       if (playEl.disabled) return;
       const title = card.querySelector('.card-title').textContent;
       const meta = document.getElementById(`mus_${secId}`).textContent || 'Audio Track';
-      loadTrack(title, meta, playEl.dataset.vocal || '', playEl.dataset.karaoke || '');
+      loadTrack(title, meta, playEl.dataset.vocal || '', playEl.dataset.karaoke || '', playEl);
     }
 
-    async function loadTrack(title, meta, vocalUrl, karaokeUrl) {
+    let activePlayBtn = null;
+
+    function formatTime(sec) {
+      if (!isFinite(sec) || sec < 0) return '0:00';
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return `${m}:${s < 10 ? '0' : ''}${s}`;
+    }
+
+    function toggleCycleMode(cid) {
+      const mode = document.getElementById(`csel_${cid}`).value;
+      document.getElementById(`cprose_${cid}`).style.display = mode === 'prose' ? 'block' : 'none';
+      document.getElementById(`chymn_${cid}`).style.display = mode === 'hymn' ? 'block' : 'none';
+    }
+
+    function resetAllPlayButtons() {
+      document.querySelectorAll('.play-btn.playing').forEach(b => {
+        b.classList.remove('playing');
+        b.textContent = '▶ Play';
+      });
+      activePlayBtn = null;
+    }
+
+    function stopTrack() {
+      audioEl.pause();
+      audioEl.currentTime = 0;
+      document.getElementById('playPauseBtn').textContent = '▶ Play';
+      document.getElementById('seekBar').value = 0;
+      document.getElementById('currentTimeLabel').textContent = '0:00';
+      resetAllPlayButtons();
+    }
+
+    function seekRelative(delta) {
+      if (!audioEl.src || !isFinite(audioEl.duration)) return;
+      audioEl.currentTime = Math.min(audioEl.duration, Math.max(0, audioEl.currentTime + delta));
+    }
+
+    function seekToPercent(pct) {
+      if (!audioEl.src || !isFinite(audioEl.duration)) return;
+      audioEl.currentTime = (pct / 100) * audioEl.duration;
+    }
+
+    audioEl.addEventListener('timeupdate', () => {
+      if (isFinite(audioEl.duration) && audioEl.duration > 0) {
+        document.getElementById('seekBar').value = (audioEl.currentTime / audioEl.duration) * 100;
+        document.getElementById('currentTimeLabel').textContent = formatTime(audioEl.currentTime);
+        document.getElementById('durationLabel').textContent = formatTime(audioEl.duration);
+      }
+    });
+
+    audioEl.addEventListener('ended', () => {
+      if (!audioEl.loop) {
+        stopTrack();
+      }
+    });
+
+    async function loadTrack(title, meta, vocalUrl, karaokeUrl, btnEl) {
+      // Pressing the same button while it is playing stops the music
+      if (btnEl && btnEl === activePlayBtn && !audioEl.paused) {
+        stopTrack();
+        return;
+      }
+
       activeTrackTitle = title;
       activeVocalUrl = vocalUrl;
       activeKaraokeUrl = karaokeUrl;
@@ -1083,11 +1192,17 @@
         return;
       }
 
+      resetAllPlayButtons();
       document.getElementById('playerMeta').textContent = `${meta} · ${url}`;
       audioEl.src = url;
       audioEl.loop = isLoop;
       audioEl.play().catch(() => {});
       document.getElementById('playPauseBtn').textContent = '⏸ Pause';
+      if (btnEl) {
+        activePlayBtn = btnEl;
+        btnEl.classList.add('playing');
+        btnEl.textContent = '⏹ Stop';
+      }
     }
 
     function togglePlay() {
@@ -1095,6 +1210,10 @@
       if (audioEl.paused) {
         audioEl.play().catch(() => {});
         document.getElementById('playPauseBtn').textContent = '⏸ Pause';
+        if (activePlayBtn) {
+          activePlayBtn.classList.add('playing');
+          activePlayBtn.textContent = '⏹ Stop';
+        }
       } else {
         audioEl.pause();
         document.getElementById('playPauseBtn').textContent = '▶ Play';
