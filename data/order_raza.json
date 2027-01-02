@@ -158,10 +158,16 @@
       "title": "Anthem of the Sanctuary (‘Onītā d’Qankē)",
       "page": 33,
       "posture": "Stand",
-      "rubric": "The Celebrant recites the prayer before the Anthem. The first Deacon gives the Cross (Ṣlīva) to the Celebrant, who kisses it and extends it to be kissed while the hymn is sung.",
+      "rubric": "Defaulted to prayer. The Celebrant recites the prayer before the Anthem. The hymn option is kept available (play button greyed out until MP3 is uploaded).",
       "variable": true,
-      "defaultOption": "hymnA",
+      "defaultOption": "prose",
       "options": {
+        "prose": {
+          "label": "Prayer (Default)",
+          "page": 33,
+          "isMusic": false,
+          "text": "D: Let us pray, peace be with us.\n\nC: O Lord most high, we, Your chosen people, adore and praise You before the awe-inspiring throne, that overflows with love. The Lord of all, the Father, the Son, and the Holy Spirit, forever (Mārā d'kōl, Ābā, waBrā, u'Rūḥā d'Qudšā, l'almin).\n\nA: Amen."
+        },
         "hymnA": {
           "label": "Common Hymn A (Cross is the source...)",
           "page": 35,
@@ -227,19 +233,38 @@
       }
     },
     {
-      "id": "readings_prompts",
-      "title": "Liturgy of the Word — Readings Prompts",
+      "id": "reading_1",
+      "title": "1st Reading (Old Testament)",
       "page": 47,
-      "posture": "Sit (Stand for Gospel)",
-      "rubric": "Full daily/Sunday Bible texts live in data/readings_2027_2028.json.",
+      "posture": "Sit",
+      "rubric": "The congregation is seated for the Old Testament readings.",
       "variable": true,
+      "isReadingSlot": "reading1",
       "defaultOption": "prose",
       "options": {
         "prose": {
-          "label": "Standard Prompts (Readings 1–4)",
+          "label": "1st Reading — Old Testament",
           "page": 47,
           "isMusic": false,
-          "text": "First Reading (Old Testament):\nD: Brothers and sisters, be seated and listen attentively. A reading from the Book of ... Bless me, O Lord (Bārek Mār).\nC: May God bless you.\n\nSecond Reading (Old Testament / Prophets):\nD: Brothers and sisters, listen attentively. A reading from the Book of ... Bless me, O Lord (Bārek Mār).\nC: May God bless you.\nA: Praise be to the Lord our God.\n\nThird Reading (Epistle):\nD: Brothers and sisters, the letter written by the Apostle ... Bless me, O Lord (Bārek Mār).\nC: May Christ (Mšihā) bless you.\nA: Praise be to Christ (Mšihā) our Lord.\n\nFourth Reading (Holy Gospel):\nD: Let us stand attentively and listen to the holy Gospel.\nC: Peace be with you.\nA: With you and with your spirit.\nC: The holy Gospel of our Lord Jesus Christ (Išō Mšihā), proclaimed by Saint Matthew / Mark / Luke / John.\nA: Praise be to Christ (Mšihā) our Lord."
+          "text": "D: Brothers and sisters, be seated and listen attentively. A reading from the Book of ... Bless me, O Lord (Bārek Mār).\nC: May God bless you."
+        }
+      }
+    },
+    {
+      "id": "reading_2",
+      "title": "2nd Reading (Old Testament / Prophets)",
+      "page": 47,
+      "posture": "Sit",
+      "rubric": "Lector proclaims the 2nd reading while the congregation remains seated.",
+      "variable": true,
+      "isReadingSlot": "reading2",
+      "defaultOption": "prose",
+      "options": {
+        "prose": {
+          "label": "2nd Reading — Old Testament / Prophets",
+          "page": 47,
+          "isMusic": false,
+          "text": "D: Brothers and sisters, listen attentively. A reading from the Book of ... Bless me, O Lord (Bārek Mār).\nC: May God bless you.\n\nA: Praise be to the Lord our God."
         }
       }
     },
@@ -263,6 +288,24 @@
       }
     },
     {
+      "id": "reading_epistle",
+      "title": "Prayer Before Epistle & 3rd Reading (Epistle)",
+      "page": 51,
+      "posture": "Sit",
+      "rubric": "Congregation sits for the Epistle reading.",
+      "variable": true,
+      "isReadingSlot": "epistle",
+      "defaultOption": "prose",
+      "options": {
+        "prose": {
+          "label": "3rd Reading — Epistle",
+          "page": 51,
+          "isMusic": false,
+          "text": "D: Let us pray. Peace be with us.\nC: O Lord our God, enlighten our hearts and minds to listen to and understand the sweet voice of Your life-giving and divine commandments. The Lord of all, forever (Mārā d'kōl, l'almin).\nA: Amen.\n\nD: Brothers and sisters, the letter written by the Apostle ... Bless me, O Lord (Bārek Mār).\nC: May Christ (Mšihā) bless you.\n\nA: Praise be to Christ (Mšihā) our Lord."
+        }
+      }
+    },
+    {
       "id": "zumara",
       "title": "Hymn of Halleluia (Zūmārā)",
       "page": 64,
@@ -282,6 +325,43 @@
       }
     },
     {
+      "id": "reading_gospel",
+      "title": "4th Reading (Holy Gospel)",
+      "page": 66,
+      "posture": "Stand",
+      "rubric": "All stand attentively for the Holy Gospel. Use the Play button for the Gospel Greeting & Announcement chant.",
+      "variable": true,
+      "isReadingSlot": "gospel",
+      "defaultOption": "prose",
+      "options": {
+        "prose": {
+          "label": "Gospel Greeting & Reading",
+          "page": 66,
+          "isMusic": true,
+          "audioVocal": "audio/gospel_greeting_vocal.mp3",
+          "audioKaraoke": "audio/gospel_greeting_karaoke.mp3",
+          "text": "D: Let us stand attentively and listen to the holy Gospel.\n\nC: Peace be with you.\nA: With you and with your spirit.\n\nC: The holy Gospel of our Lord Jesus Christ (Išō Mšihā), proclaimed by Saint ...\nA: Praise be to Christ (Mšihā) our Lord.\n\n[Gospel Reading]\n\nA: Praise be to Christ (Mšihā) our Lord."
+        }
+      }
+    },
+    {
+      "id": "homily",
+      "title": "Homily",
+      "page": 67,
+      "posture": "Sit",
+      "rubric": "HOMILY — The congregation may be seated.",
+      "variable": false,
+      "defaultOption": "prose",
+      "options": {
+        "prose": {
+          "label": "Homily",
+          "page": 67,
+          "isMusic": false,
+          "text": "(The Celebrant delivers the homily. The congregation sits.)"
+        }
+      }
+    },
+    {
       "id": "karozuta",
       "title": "Proclamatory Prayer (Kārōzūtā)",
       "page": 68,
@@ -291,10 +371,10 @@
       "defaultOption": "seasonal",
       "options": {
         "prose": {
-          "label": "Common Kārōzūtā",
+          "label": "Common Kārōzūtā (Full)",
           "page": 68,
           "isMusic": false,
-          "text": "D: Let us all stand with repentance and attention (on Sundays and Feast days: joy and zeal) and pray 'Lord, have mercy on us.'\nA: Lord, have mercy on us.\n\nD: God the Father of mercies and the giver of all consolation, we pray to You.\nA: Lord, have mercy on us.\n\nD: Our Saviour, guardian, and the provider of all things, we pray to You.\nA: Lord, have mercy on us.\n\nD: For peace, unity, and stability in the whole world and in all the Churches, we pray to You.\nA: Lord, have mercy on us.\n\nD: Christ (Mšihā), our Lord, save us all by Your grace and increase in us Your peace and tranquillity, we pray to You.\nA: Lord, have mercy on us.\n\nD: Let us commend all of us and each one of us to the Father, to the Son, and to the Holy Spirit (Rūḥā d'Qudšā).\nA: O Lord our God, we commend ourselves to You."
+          "text": "D: Let us all stand with repentance and attention (on Sundays and Feast days: joy and zeal) and pray 'Lord, have mercy on us.'\nA: Lord, have mercy on us.\n\nD: God the Father of mercies and the giver of all consolation, we pray to You.\nA: Lord, have mercy on us.\n\nD: Our Saviour, guardian, and the provider of all things, we pray to You.\nA: Lord, have mercy on us.\n\nD: For peace, unity, and stability in the whole world and in all the Churches, we pray to You.\nA: Lord, have mercy on us.\n\nD: For our nation, its rulers, and all those who are in authority, we pray to You.\nA: Lord, have mercy on us.\n\nD: For our Holy Father Pope ... , our Major Archbishop Mar ... , our Archbishop / Bishop Mar ... , all priests, deacons, and religious, we pray to You.\nA: Lord, have mercy on us.\n\nD: For favourable weather, abundant harvest, and prosperity for the whole world, we pray to You.\nA: Lord, have mercy on us.\n\nD: For the sick, the suffering, the lonely, the poor, and those who are in distress, we pray to You.\nA: Lord, have mercy on us.\n\nD: For travellers, pilgrims, and all who are away from their homes, we pray to You.\nA: Lord, have mercy on us.\n\nD: For the faithful departed who have slept in Christ (Mšihā), that they may inherit eternal life, we pray to You.\nA: Lord, have mercy on us.\n\nD: Christ (Mšihā), our Lord, save us all by Your grace and increase in us Your peace and tranquillity, we pray to You.\nA: Lord, have mercy on us.\n\nD: Let us commend all of us and each one of us to the Father, to the Son, and to the Holy Spirit (Rūḥā d'Qudšā).\nA: O Lord our God, we commend ourselves to You."
         }
       }
     },
