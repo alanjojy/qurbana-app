@@ -52,7 +52,7 @@
       transition: background 0.2s ease, color 0.2s ease;
     }
 
-    body { padding-bottom: 120px; }
+    body { padding-bottom: 130px; }
 
     /* Sticky Topbar */
     .topbar {
@@ -325,7 +325,7 @@
       font-weight: 600;
     }
 
-    /* Play button — active vs greyed out (unavailable) */
+    /* Play button — active by default, only greyed out if playback fails */
     .play-btn {
       background: var(--accent);
       color: #16191f;
@@ -337,13 +337,15 @@
       cursor: pointer;
       transition: opacity 0.2s ease, background 0.2s ease;
     }
-    .play-btn.unavailable,
-    .play-btn:disabled {
+    .play-btn.playing {
+      background: var(--rubric) !important;
+      color: #fff !important;
+    }
+    .play-btn.unavailable {
       background: var(--surface-alt) !important;
       color: var(--text-muted) !important;
       border: 1px solid var(--border) !important;
-      opacity: 0.6;
-      cursor: not-allowed;
+      opacity: 0.65;
     }
 
     .rubric {
@@ -444,7 +446,7 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
     }
     .track-title { font-size: 13px; font-weight: 700; display: block; }
     .track-sub { font-size: 11px; color: var(--text-muted); }
@@ -467,10 +469,6 @@
       font-variant-numeric: tabular-nums;
       min-width: 36px;
       text-align: center;
-    }
-    .play-btn.playing {
-      background: var(--rubric);
-      color: #fff;
     }
 
     @media print {
@@ -574,7 +572,7 @@
           </div>
         </div>
         <div class="toolbar-inline">
-          <button class="play-btn" data-vocal="./audio/maran_iso_vocal.mp3" data-karaoke="./audio/maran_iso_karaoke.mp3" onclick="loadTrack('Mārān Išō (p. 649)', 'Key: TBD · 4/4 · -- BPM', './audio/maran_iso_vocal.mp3', './audio/maran_iso_karaoke.mp3')">▶ Play</button>
+          <button class="play-btn" data-vocal="./audio/maran_iso_vocal.mp3" data-karaoke="./audio/maran_iso_karaoke.mp3" onclick="loadTrack('Mārān Išō (p. 649)', 'Key: TBD · 4/4 · -- BPM', './audio/maran_iso_vocal.mp3', './audio/maran_iso_karaoke.mp3', this)">▶ Play</button>
         </div>
         <div class="hymn-lines" id="extraMaranIso"></div>
       </div>
@@ -585,13 +583,13 @@
         </div>
         <div class="toolbar-inline">
           <strong style="font-size:13px;">Lord, Forgive (Reconciliation Song)</strong>
-          <button class="play-btn" data-vocal="./audio/lord_forgive_vocal.mp3" data-karaoke="./audio/lord_forgive_karaoke.mp3" onclick="loadTrack('Lord, Forgive (Reconciliation)', 'Optional Hymn', './audio/lord_forgive_vocal.mp3', './audio/lord_forgive_karaoke.mp3')">▶ Play</button>
+          <button class="play-btn" data-vocal="./audio/lord_forgive_vocal.mp3" data-karaoke="./audio/lord_forgive_karaoke.mp3" onclick="loadTrack('Lord, Forgive (Reconciliation)', 'Optional Hymn', './audio/lord_forgive_vocal.mp3', './audio/lord_forgive_karaoke.mp3', this)">▶ Play</button>
         </div>
         <div class="toolbar-inline">
           <strong style="font-size:13px;">O My Jesus (Communion Distribution Song)</strong>
-          <button class="play-btn" data-vocal="./audio/o_my_jesus_vocal.mp3" data-karaoke="./audio/o_my_jesus_karaoke.mp3" onclick="loadTrack('O My Jesus (Communion)', 'Optional Hymn', './audio/o_my_jesus_vocal.mp3', './audio/o_my_jesus_karaoke.mp3')">▶ Play</button>
+          <button class="play-btn" data-vocal="./audio/o_my_jesus_vocal.mp3" data-karaoke="./audio/o_my_jesus_karaoke.mp3" onclick="loadTrack('O My Jesus (Communion)', 'Optional Hymn', './audio/o_my_jesus_vocal.mp3', './audio/o_my_jesus_karaoke.mp3', this)">▶ Play</button>
         </div>
-        <p class="rubric">Note: Audio tracks sourced from Kurian Panayalil (youtube.com/@KurianPanayalil). Play buttons automatically appear greyed out when the corresponding MP3 is not yet uploaded to your audio/ folder.</p>
+        <p class="rubric">Note: Audio tracks sourced from Kurian Panayalil (youtube.com/@KurianPanayalil). If an MP3 is not uploaded yet, clicking Play will show the missing file path in the bottom bar.</p>
       </div>
     </div>
 
@@ -646,7 +644,7 @@
 
   <audio id="audioPlayer" preload="none"></audio>
 
-  <!-- Bottom Audio Player — Defaults to KARAOKE -->
+  <!-- Bottom Audio Player — Defaults to KARAOKE with Timeline, -10s, Play/Pause, Stop, +10s -->
   <footer class="audio-deck">
     <div class="audio-inner">
       <div style="flex:1 1 220px;">
@@ -682,53 +680,13 @@
     const audioEl = document.getElementById('audioPlayer');
     let currentDefaultStyle = localStorage.getItem('qurbana_default_hymn') || 'hymnA';
     let isLoop = false;
-    // DEFAULT TO KARAOKE ACROSS THE ENTIRE WEBSITE
+    // DEFAULT TO KARAOKE
     let trackMode = 'karaoke';
     let activeVocalUrl = '';
     let activeKaraokeUrl = '';
     let activeTrackTitle = '';
+    let activePlayBtn = null;
     let fontScale = 1;
-
-    // Cache availability checks so we don't spam HEAD requests
-    const audioAvailabilityCache = {};
-
-    async function checkAudioExists(url) {
-      if (!url) return false;
-      if (url in audioAvailabilityCache) return audioAvailabilityCache[url];
-      try {
-        const res = await fetch(url, { method: 'HEAD' });
-        audioAvailabilityCache[url] = res.ok;
-        return res.ok;
-      } catch (e) {
-        audioAvailabilityCache[url] = false;
-        return false;
-      }
-    }
-
-    async function updatePlayButtonsAvailability() {
-      const buttons = document.querySelectorAll('.play-btn[data-karaoke], .play-btn[data-vocal]');
-      for (const btn of buttons) {
-        const url = trackMode === 'karaoke'
-          ? (btn.dataset.karaoke || '')
-          : (btn.dataset.vocal || '');
-        if (!url) {
-          btn.classList.add('unavailable');
-          btn.disabled = true;
-          btn.title = 'Audio file not linked yet';
-          continue;
-        }
-        const exists = await checkAudioExists(url);
-        if (exists) {
-          btn.classList.remove('unavailable');
-          btn.disabled = false;
-          btn.title = `Play ${trackMode} track`;
-        } else {
-          btn.classList.add('unavailable');
-          btn.disabled = true;
-          btn.title = `Audio not found: ${url}`;
-        }
-      }
-    }
 
     function getEaster(year) {
       const f = Math.floor;
@@ -771,7 +729,6 @@
         .replace(/\((Mārā d'kōl[^)]*|Rūḥā d'Qudšā|Mšihā|Išō Mšihā|Bārek Mār)\)/g, '<span class="syriac-inline">($1)</span>');
     }
 
-    // Extra audio mapping for sections/cycles inside Qūdāšā & Rāzā that previously lacked play buttons
     const CYCLE_AUDIO_MAP = {
       'Second G\'hāntā Cycle & Sanctus': {
         id: 'cycle_sanctus',
@@ -797,26 +754,11 @@
     };
 
     const SECTION_AUDIO_FALLBACKS = {
-      creed: {
-        vocal: './audio/creed_vocal.mp3',
-        karaoke: './audio/creed_karaoke.mp3'
-      },
-      zumara: {
-        vocal: './audio/zumara_hymnA_vocal.mp3',
-        karaoke: './audio/zumara_hymnA_karaoke.mp3'
-      },
-      reading_gospel: {
-        vocal: './audio/gospel_greeting_vocal.mp3',
-        karaoke: './audio/gospel_greeting_karaoke.mp3'
-      },
-      onita_raze: {
-        vocal: './audio/onita_raze_hymnA_vocal.mp3',
-        karaoke: './audio/onita_raze_hymnA_karaoke.mp3'
-      },
-      communion_rite: {
-        vocal: './audio/lord_forgive_vocal.mp3',
-        karaoke: './audio/lord_forgive_karaoke.mp3'
-      }
+      creed: { vocal: './audio/creed_vocal.mp3', karaoke: './audio/creed_karaoke.mp3' },
+      zumara: { vocal: './audio/zumara_hymnA_vocal.mp3', karaoke: './audio/zumara_hymnA_karaoke.mp3' },
+      reading_gospel: { vocal: './audio/gospel_greeting_vocal.mp3', karaoke: './audio/gospel_greeting_karaoke.mp3' },
+      onita_raze: { vocal: './audio/onita_raze_hymnA_vocal.mp3', karaoke: './audio/onita_raze_hymnA_karaoke.mp3' },
+      communion_rite: { vocal: './audio/lord_forgive_vocal.mp3', karaoke: './audio/lord_forgive_karaoke.mp3' }
     };
 
     async function loadJsonData() {
@@ -882,7 +824,6 @@
 
       if (!DATA_RAZA || !DATA_RAZA.sections) {
         container.innerHTML = `<div class="liturgy-card"><h3 class="card-title">JSON Data Ready to Load</h3><p class="prose-text">Open this folder through GitHub Pages or a local server so your browser can load <code>data/*.json</code>.</p></div>`;
-        updatePlayButtonsAvailability();
         return;
       }
 
@@ -910,7 +851,6 @@
           mergedOptions.seasonal = { label: pObj.hutama.label || `Seasonal (${pObj.name})`, page: pObj.hutama.page, isMusic: !!pObj.hutama.isMusic, audioVocal: pObj.hutama.audioVocal || '', audioKaraoke: pObj.hutama.audioKaraoke || '', text: pObj.hutama.text };
         }
 
-        // Add alternate Final Blessing (Hūtāmā) options
         if (sec.id === 'hutama') {
           mergedOptions.alt_lord_accept = {
             label: 'Alternate: Lord, Accept Our Sacrifice (p. 160)',
@@ -930,7 +870,6 @@
           };
         }
 
-        // Add Hymn of Remembrance (Glory to the Father / Thathanumathupol) & Athipoojithamam options to Onita d'Raze
         if (sec.id === 'onita_raze') {
           mergedOptions.remembrance_thathanumathupol = {
             label: 'Hymn of Remembrance (Glory to the Father / Thathanumathupol)',
@@ -957,7 +896,6 @@
         const opt = mergedOptions[preferred];
         const musicStr = getMusicInfo(preferred, sec.id, activePropria);
 
-        // Determine audio paths (use option paths, or section fallback so Play button is always present where expected)
         const fb = SECTION_AUDIO_FALLBACKS[sec.id] || {};
         const vUrl = opt.audioVocal ? `./${opt.audioVocal.replace(/^\.\//, '')}` : (fb.vocal || '');
         const kUrl = opt.audioKaraoke ? `./${opt.audioKaraoke.replace(/^\.\//, '')}` : (fb.karaoke || '');
@@ -970,7 +908,7 @@
           if (rObj && rObj.ref) {
             const hasFullText = rObj.text && !rObj.text.startsWith('[Plug');
             extraHtml = `
-              <details class="reading-box" ${hasFullText ? '' : ''}>
+              <details class="reading-box">
                 <summary>${rObj.ref}</summary>
                 <div class="reading-body" style="${hasFullText ? '' : 'color:var(--text-muted);font-style:italic;opacity:0.75;'}">
                   ${hasFullText ? rObj.text : 'Full reading text not added yet for this date — follow the reference above.'}
@@ -1014,7 +952,6 @@
         `;
         container.appendChild(card);
 
-        // Insert selected Anaphora (Qūdāšā) right after the Creed, WITH play buttons on Sanctus & Dialogue Prayer
         if (sec.id === 'creed' && DATA_QUDASHE && DATA_QUDASHE.qudashe[activeQudasa]) {
           const qObj = DATA_QUDASHE.qudashe[activeQudasa];
           const qCard = document.createElement('article');
@@ -1064,8 +1001,6 @@
       if (maran && maran.options.hymnA) {
         document.getElementById('extraMaranIso').textContent = maran.options.hymnA.text;
       }
-
-      updatePlayButtonsAvailability();
     }
 
     function updateSectionOption(secId) {
@@ -1091,6 +1026,7 @@
         playEl.style.display = 'inline-block';
         playEl.dataset.vocal = vUrl;
         playEl.dataset.karaoke = kUrl;
+        playEl.classList.remove('unavailable');
       } else {
         playEl.style.display = 'none';
       }
@@ -1098,20 +1034,15 @@
       const bodyEl = document.getElementById(`body_${secId}`);
       bodyEl.className = opt.isMusic ? 'hymn-lines' : 'prose-text';
       bodyEl.innerHTML = formatLiturgicalText(opt.text);
-
-      updatePlayButtonsAvailability();
     }
 
     function playSection(secId) {
       const card = document.querySelector(`[data-sec-id="${secId}"]`);
       const playEl = document.getElementById(`play_${secId}`);
-      if (playEl.disabled) return;
       const title = card.querySelector('.card-title').textContent;
       const meta = document.getElementById(`mus_${secId}`).textContent || 'Audio Track';
       loadTrack(title, meta, playEl.dataset.vocal || '', playEl.dataset.karaoke || '', playEl);
     }
-
-    let activePlayBtn = null;
 
     function formatTime(sec) {
       if (!isFinite(sec) || sec < 0) return '0:00';
@@ -1162,13 +1093,11 @@
     });
 
     audioEl.addEventListener('ended', () => {
-      if (!audioEl.loop) {
-        stopTrack();
-      }
+      if (!audioEl.loop) stopTrack();
     });
 
-    async function loadTrack(title, meta, vocalUrl, karaokeUrl, btnEl) {
-      // Pressing the same button while it is playing stops the music
+    // NO preemptive HEAD request blocking! Play directly and only grey out if playback fails.
+    function loadTrack(title, meta, vocalUrl, karaokeUrl, btnEl) {
       if (btnEl && btnEl === activePlayBtn && !audioEl.paused) {
         stopTrack();
         return;
@@ -1186,23 +1115,29 @@
         return;
       }
 
-      const exists = await checkAudioExists(url);
-      if (!exists) {
-        document.getElementById('playerMeta').textContent = `${meta} · File not uploaded yet (${url})`;
-        return;
-      }
-
       resetAllPlayButtons();
-      document.getElementById('playerMeta').textContent = `${meta} · ${url}`;
+      document.getElementById('playerMeta').textContent = `${meta} · Loading ${url}...`;
       audioEl.src = url;
       audioEl.loop = isLoop;
-      audioEl.play().catch(() => {});
-      document.getElementById('playPauseBtn').textContent = '⏸ Pause';
-      if (btnEl) {
-        activePlayBtn = btnEl;
-        btnEl.classList.add('playing');
-        btnEl.textContent = '⏹ Stop';
-      }
+      audioEl.play()
+        .then(() => {
+          document.getElementById('playerMeta').textContent = `${meta} · Playing ${url}`;
+          document.getElementById('playPauseBtn').textContent = '⏸ Pause';
+          if (btnEl) {
+            activePlayBtn = btnEl;
+            btnEl.classList.remove('unavailable');
+            btnEl.classList.add('playing');
+            btnEl.textContent = '⏹ Stop';
+          }
+        })
+        .catch(() => {
+          document.getElementById('playerMeta').textContent = `${meta} · Could not load ${url}`;
+          document.getElementById('playPauseBtn').textContent = '▶ Play';
+          if (btnEl) {
+            btnEl.classList.add('unavailable');
+            btnEl.textContent = '▶ Play';
+          }
+        });
     }
 
     function togglePlay() {
@@ -1230,10 +1165,10 @@
       trackMode = mode;
       document.getElementById('karaokeBtn').classList.toggle('active', mode === 'karaoke');
       document.getElementById('vocalBtn').classList.toggle('active', mode === 'vocal');
-      updatePlayButtonsAvailability();
+      document.querySelectorAll('.play-btn.unavailable').forEach(b => b.classList.remove('unavailable'));
       if (activeTrackTitle) {
         const meta = document.getElementById('playerMeta').textContent.split(' · ')[0];
-        loadTrack(activeTrackTitle, meta, activeVocalUrl, activeKaraokeUrl);
+        loadTrack(activeTrackTitle, meta, activeVocalUrl, activeKaraokeUrl, activePlayBtn);
       }
     }
 
