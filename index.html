@@ -1065,23 +1065,75 @@
       activePlayBtn = null;
     }
 
+    // Smooth millisecond audio fade to reduce pops on play/pause/stop/skip
+    const FADE_MS = 80;
+    let fadeTimer = null;
+
+    function fadeAudio(targetVolume, duration = FADE_MS, onDone) {
+      if (fadeTimer) {
+        clearInterval(fadeTimer);
+        fadeTimer = null;
+      }
+      const startVol = audioEl.volume;
+      const steps = Math.max(1, Math.round(duration / 15));
+      let step = 0;
+
+      fadeTimer = setInterval(() => {
+        step++;
+        const progress = step / steps;
+        try {
+          audioEl.volume = Math.min(1, Math.max(0, startVol + (targetVolume - startVol) * progress));
+        } catch (e) {}
+        if (step >= steps) {
+          clearInterval(fadeTimer);
+          fadeTimer = null;
+          try { audioEl.volume = targetVolume; } catch (e) {}
+          if (onDone) onDone();
+        }
+      }, 15);
+    }
+
     function stopTrack() {
-      audioEl.pause();
-      audioEl.currentTime = 0;
-      document.getElementById('playPauseBtn').textContent = '▶ Play';
-      document.getElementById('seekBar').value = 0;
-      document.getElementById('currentTimeLabel').textContent = '0:00';
-      resetAllPlayButtons();
+      const finishStop = () => {
+        audioEl.pause();
+        audioEl.currentTime = 0;
+        try { audioEl.volume = 1; } catch (e) {}
+        document.getElementById('playPauseBtn').textContent = '▶ Play';
+        document.getElementById('seekBar').value = 0;
+        document.getElementById('currentTimeLabel').textContent = '0:00';
+        resetAllPlayButtons();
+      };
+      if (!audioEl.paused) {
+        fadeAudio(0, FADE_MS, finishStop);
+      } else {
+        finishStop();
+      }
     }
 
     function seekRelative(delta) {
       if (!audioEl.src || !isFinite(audioEl.duration)) return;
-      audioEl.currentTime = Math.min(audioEl.duration, Math.max(0, audioEl.currentTime + delta));
+      const target = Math.min(audioEl.duration, Math.max(0, audioEl.currentTime + delta));
+      if (!audioEl.paused) {
+        fadeAudio(0, 50, () => {
+          audioEl.currentTime = target;
+          fadeAudio(1, 50);
+        });
+      } else {
+        audioEl.currentTime = target;
+      }
     }
 
     function seekToPercent(pct) {
       if (!audioEl.src || !isFinite(audioEl.duration)) return;
-      audioEl.currentTime = (pct / 100) * audioEl.duration;
+      const target = (pct / 100) * audioEl.duration;
+      if (!audioEl.paused) {
+        fadeAudio(0, 40, () => {
+          audioEl.currentTime = target;
+          fadeAudio(1, 40);
+        });
+      } else {
+        audioEl.currentTime = target;
+      }
     }
 
     audioEl.addEventListener('timeupdate', () => {
@@ -1119,8 +1171,10 @@
       document.getElementById('playerMeta').textContent = `${meta} · Loading ${url}...`;
       audioEl.src = url;
       audioEl.loop = isLoop;
+      try { audioEl.volume = 0; } catch (e) {}
       audioEl.play()
         .then(() => {
+          fadeAudio(1, FADE_MS);
           document.getElementById('playerMeta').textContent = `${meta} · Playing ${url}`;
           document.getElementById('playPauseBtn').textContent = '⏸ Pause';
           if (btnEl) {
@@ -1143,15 +1197,19 @@
     function togglePlay() {
       if (!audioEl.src) return;
       if (audioEl.paused) {
-        audioEl.play().catch(() => {});
+        try { audioEl.volume = 0; } catch (e) {}
+        audioEl.play().then(() => fadeAudio(1, FADE_MS)).catch(() => {});
         document.getElementById('playPauseBtn').textContent = '⏸ Pause';
         if (activePlayBtn) {
           activePlayBtn.classList.add('playing');
           activePlayBtn.textContent = '⏹ Stop';
         }
       } else {
-        audioEl.pause();
-        document.getElementById('playPauseBtn').textContent = '▶ Play';
+        fadeAudio(0, FADE_MS, () => {
+          audioEl.pause();
+          try { audioEl.volume = 1; } catch (e) {}
+          document.getElementById('playPauseBtn').textContent = '▶ Play';
+        });
       }
     }
 
