@@ -767,6 +767,10 @@
         vocal: './audio/zumara_hymnA_vocal.mp3',
         karaoke: './audio/zumara_hymnA_karaoke.mp3'
       },
+      reading_gospel: {
+        vocal: './audio/gospel_greeting_vocal.mp3',
+        karaoke: './audio/gospel_greeting_karaoke.mp3'
+      },
       onita_raze: {
         vocal: './audio/onita_raze_hymnA_vocal.mp3',
         karaoke: './audio/onita_raze_hymnA_karaoke.mp3'
@@ -922,14 +926,27 @@
         const showPlay = !!(opt.isMusic || vUrl || kUrl);
 
         let extraHtml = '';
-        if (sec.id === 'readings_prompts' && DATA_READINGS && DATA_READINGS.dates && DATA_READINGS.dates[dateVal]) {
-          const dayR = DATA_READINGS.dates[dateVal].readings;
-          extraHtml = Object.entries(dayR).map(([rk, rv]) => `
-            <details class="reading-box">
-              <summary>${rk.toUpperCase()} — ${rv.ref}</summary>
-              <div class="reading-body">${rv.text}</div>
-            </details>
-          `).join('');
+        if (sec.isReadingSlot) {
+          const dayEntry = DATA_READINGS && DATA_READINGS.dates && DATA_READINGS.dates[dateVal];
+          const rObj = dayEntry && dayEntry.readings && dayEntry.readings[sec.isReadingSlot];
+          if (rObj && rObj.ref) {
+            const hasFullText = rObj.text && !rObj.text.startsWith('[Plug');
+            extraHtml = `
+              <details class="reading-box" ${hasFullText ? '' : ''}>
+                <summary>${rObj.ref}</summary>
+                <div class="reading-body" style="${hasFullText ? '' : 'color:var(--text-muted);font-style:italic;opacity:0.75;'}">
+                  ${hasFullText ? rObj.text : 'Full reading text not added yet for this date — follow the reference above.'}
+                </div>
+              </details>`;
+          } else {
+            extraHtml = `
+              <details class="reading-box" style="opacity:0.65;">
+                <summary style="color:var(--text-muted);">Reading reference &amp; text not added yet for ${dateVal}</summary>
+                <div class="reading-body" style="color:var(--text-muted);font-style:italic;">
+                  Add this date to <code>data/readings_2027_2028.json</code> to display the Book, Chapter, Verse, and full backup text here.
+                </div>
+              </details>`;
+          }
         }
 
         card.dataset.secId = sec.id;
